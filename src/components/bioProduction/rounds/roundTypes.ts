@@ -1,7 +1,7 @@
 /** The kinds of record entered against batches; a measurement record is entered against production units instead. */
-export type BatchRoundMode = Exclude<RoundMode, 'measurement'>;
+export type BatchRoundMode = Exclude<RoundMode, 'measurement' | 'activity'>;
 
-export type RoundMode = 'feeding' | 'mortality' | 'weighing' | 'cost' | 'harvest' | 'produce' | 'measurement';
+export type RoundMode = 'feeding' | 'mortality' | 'weighing' | 'cost' | 'harvest' | 'produce' | 'measurement' | 'activity';
 
 /** An open batch, as offered when choosing the production unit to record against. */
 export interface RoundBatchRow {
@@ -11,6 +11,20 @@ export interface RoundBatchRow {
   stage: { id: number; name: string } | null;
   current_quantity: number;
   species: { name: string; count_label: string; weight_unit?: 'g' | 'kg' };
+  /** For a round of activities: what the batch's stage calls for, and where each stands. */
+  activities?: RoundDueActivity[];
+}
+
+/** A recurring activity of a batch's stage: when it was last done in the cage and when it falls due. */
+export interface RoundDueActivity {
+  activity_id: number;
+  activity: string;
+  frequency_days: number;
+  last_done: string | null;
+  due_date: string;
+  over_days: number;
+  never: boolean;
+  severity: 'watch' | 'critical' | null;
 }
 
 export interface RoundRecord {
@@ -62,6 +76,10 @@ export interface RoundLine {
   value?: number;
   status?: 'ok' | 'watch' | 'critical';
   measured_at?: string;
+  /** For an activity record: which activity of the stage was done. */
+  activity?: string;
+  activity_id?: number;
+  remarks?: string | null;
 }
 
 /** A line of the record being built: the batch chosen and what was typed against it. */

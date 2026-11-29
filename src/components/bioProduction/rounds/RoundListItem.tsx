@@ -14,6 +14,7 @@ import { useDictionary } from '@/app/[lang]/contexts/DictionaryContext';
 import { stamp } from '../dateTime';
 import { getErrorMessage } from '@/utilities/helpers/errorHandler';
 import { roundServices } from '../bio-production-services';
+import ActivityForm from './ActivityForm';
 import MeasurementForm from './MeasurementForm';
 import RoundForm from './RoundForm';
 import RoundView from './RoundView';
@@ -49,6 +50,8 @@ const RoundListItem = ({ record, queryKey }: { record: RoundRecord; queryKey: st
       queryClient.invalidateQueries({ queryKey: ['bioBatches'] });
       queryClient.invalidateQueries({ queryKey: ['bioBatchInputs'] });
       queryClient.invalidateQueries({ queryKey: ['bioBatchMortalities'] });
+      queryClient.invalidateQueries({ queryKey: ['bioBatchSummary'] });
+      queryClient.invalidateQueries({ queryKey: ['bioDashboard'] });
     },
     onError: (error: any) => {
       const refused: { unit: string | null; batchNo: string; message: string }[] | undefined = error?.response?.data?.row_errors;
@@ -92,7 +95,7 @@ const RoundListItem = ({ record, queryKey }: { record: RoundRecord; queryKey: st
         {viewing && <RoundView recordId={record.id} onClose={() => setViewing(false)} />}
       </Dialog>
       <Dialog open={editing} fullWidth maxWidth='md' fullScreen={belowLargeScreen}>
-        {editing && (record.kind === 'measurement' ? <MeasurementForm item={record} setOpenDialog={setEditing} /> : <RoundForm mode={record.kind} item={record} setOpenDialog={setEditing} />)}
+        {editing && (record.kind === 'measurement' ? <MeasurementForm item={record} setOpenDialog={setEditing} /> : record.kind === 'activity' ? <ActivityForm item={record} setOpenDialog={setEditing} /> : <RoundForm mode={record.kind} item={record} setOpenDialog={setEditing} />)}
       </Dialog>
       <Grid
         container

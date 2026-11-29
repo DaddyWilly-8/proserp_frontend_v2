@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react';
-import { Box, Card, CardContent, Grid, LinearProgress, Typography } from '@mui/material';
+import { Box, Card, CardContent, Chip, Grid, LinearProgress, Typography } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
 import { useDictionary } from '@/app/[lang]/contexts/DictionaryContext';
 import InfoHint from '../InfoHint';
@@ -91,6 +91,29 @@ const BatchSummary = ({ batch }: { batch: Batch }) => {
         <Grid size={{ xs: 6, md: 3 }}><Stat label={t.fcr.value} value={fcrNow?.fcr == null ? '—' : num(fcrNow.fcr, 2)}
           hint={fcrNow == null ? undefined : fcrNow.fcr != null ? `${num(fcrNow.feed_kg, 1)} kg ÷ ${num(fcrNow.gain_kg, 1)} kg` : fcrNow.reason ? t.fcr.noWeights : t.fcr.notEnough} /></Grid>
       </Grid>
+
+      {(data.activities ?? []).length > 0 && (
+        <Section title={t.activities.title} hint={t.activities.help}>
+          <ResponsiveTable<Summary['activities'][number]>
+            rows={data.activities}
+            rowKey={(row) => row.activity_id}
+            columns={[
+              { label: t.activities.activity, primary: true, render: (row) => row.activity },
+              { label: t.activities.unit, render: (row) => row.unit },
+              { label: t.activities.every, align: 'right', render: (row) => t.activities.days.replace('{days}', String(row.frequency_days)) },
+              { label: t.activities.lastDone, render: (row) => (row.never ? t.activities.never : day(row.last_done)) },
+              { label: t.activities.nextDue, align: 'right', headline: true, render: (row) => (
+                <>
+                  {day(row.due_date)}{' '}
+                  {row.severity
+                    ? <Chip size='small' color={row.severity === 'critical' ? 'error' : 'warning'} label={t.activities.late.replace('{days}', String(row.over_days))} />
+                    : <Chip size='small' variant='outlined' color='success' label={row.days_until_due <= 0 ? t.activities.dueToday : t.activities.inDays.replace('{days}', String(row.days_until_due))} />}
+                </>
+              ) },
+            ]}
+          />
+        </Section>
+      )}
 
       {finance && (
       <>

@@ -52,6 +52,7 @@
       "harvestRound": "Harvest",
       "produceRound": "Produce",
       "measurementsRound": "Measurements",
+      "activitiesRound": "Activities",
       "measurementParameters": "Measurement Parameters",
       "bioDashboard": "Dashboard",
       "bioBatches": "Batches",

@@ -16,7 +16,7 @@ export type BioMaster = keyof typeof BIO_MASTERS;
 const MASTER_ACTIONS = { create: 1, edit: 2, delete: 3 } as const;
 
 /** The kinds of daily record, and the permission that acts on each (the same split as the server's). */
-export type BioRecordKind = 'feeding' | 'mortality' | 'weighing' | 'cost' | 'harvest' | 'produce' | 'measurement';
+export type BioRecordKind = 'feeding' | 'mortality' | 'weighing' | 'cost' | 'harvest' | 'produce' | 'measurement' | 'activity';
 
 const recordPermissions = (kind: BioRecordKind) => {
   if (kind === 'cost') return { create: PERMISSIONS.BIO_RECORDS_COST, edit: PERMISSIONS.BIO_RECORDS_COST, delete: PERMISSIONS.BIO_RECORDS_COST };

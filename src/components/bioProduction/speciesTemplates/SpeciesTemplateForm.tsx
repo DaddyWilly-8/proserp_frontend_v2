@@ -34,6 +34,7 @@ import { getErrorMessage } from '@/utilities/helpers/errorHandler';
 import { speciesTemplateServices } from '../bio-production-services';
 import { useAllFarmInputCategories } from '../useFarmCategories';
 import { WeightUnit, fromGrams, normalizeUnit, toGrams, withUnit } from '../weightUnit';
+import StageActivities from './StageActivities';
 import { BioFeedingBand, BioFormProps, BioSpeciesTemplate, BioSpeciesTemplateStage } from '../types';
 
 interface TemplateFormData {
@@ -59,6 +60,7 @@ const emptyStage = (): BioSpeciesTemplateStage => ({
   normal_mortality_pct: null,
   useful_life_days: null,
   salvage_value_per_head: null,
+  activities: [],
 });
 
 // An empty number box means "not set", not zero or NaN.
@@ -118,6 +120,13 @@ const TemplateFormBody = ({ setOpenDialog, template }: { setOpenDialog: (open: b
           normal_mortality_pct: optionalNumber(text.validation.mortalityRange).max(100, text.validation.mortalityRange),
           useful_life_days: optionalNumber(text.validation.numberInvalid),
           salvage_value_per_head: optionalNumber(text.validation.numberInvalid),
+          activities: yup.array().of(
+            yup.object({
+              name: yup.string().trim().required(text.validation.activityNameRequired),
+              frequency_days: yup.number().transform((value, original) => (original === '' || original == null ? undefined : value)).typeError(text.validation.activityEvery).required(text.validation.activityEvery).integer(text.validation.activityEvery).min(1, text.validation.activityEvery),
+              grace_days: optionalNumber(text.validation.numberInvalid).integer(text.validation.numberInvalid),
+            })
+          ),
         })
       ),
   });
@@ -157,6 +166,7 @@ const TemplateFormBody = ({ setOpenDialog, template }: { setOpenDialog: (open: b
             normal_mortality_pct: stage.normal_mortality_pct != null ? Number(stage.normal_mortality_pct) : null,
             useful_life_days: stage.useful_life_days ?? null,
             salvage_value_per_head: stage.salvage_value_per_head != null ? Number(stage.salvage_value_per_head) : null,
+            activities: (stage.activities ?? []).map((activity) => ({ name: activity.name, frequency_days: activity.frequency_days, grace_days: activity.grace_days ?? 0, unit_types: activity.unit_types ?? [] })),
           }))
         : [emptyStage()],
     },
@@ -386,6 +396,9 @@ const TemplateFormBody = ({ setOpenDialog, template }: { setOpenDialog: (open: b
                       </Stack>
                     </Grid>
                   )}
+                  <Grid size={12}>
+                    <StageActivities control={control as any} register={register as any} errors={errors as any} index={index} />
+                  </Grid>
                 </Grid>
               </Grid>
             ))}

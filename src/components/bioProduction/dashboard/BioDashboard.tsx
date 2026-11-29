@@ -89,7 +89,7 @@ const AlertRow = ({ severity, title, detail, action }: { severity: AlertSeverity
   </Box>
 );
 
-type TabKey = 'conditions' | 'mortality' | 'feeding' | 'stages';
+type TabKey = 'conditions' | 'mortality' | 'feeding' | 'stages' | 'activities';
 const VISIBLE = 6;
 
 const PRESETS = ['today', 'last7', 'last30', 'thisMonth', 'thisYear'] as const;
@@ -210,8 +210,8 @@ const DashboardContent = () => {
   const { summary, alerts, occupancy, activity } = data;
   const several = data.farms.length > 1;
   const withFarm = (title: string, farm?: string | null) => (several && farm ? `${farm} · ${title}` : title);
-  const counts: Record<TabKey, number> = { conditions: alerts.conditions.length, mortality: alerts.mortality.length, feeding: alerts.feeding.length, stages: alerts.stages.length };
-  const everything = [...alerts.conditions, ...alerts.mortality, ...alerts.feeding, ...alerts.stages];
+  const counts: Record<TabKey, number> = { conditions: alerts.conditions.length, mortality: alerts.mortality.length, feeding: alerts.feeding.length, stages: alerts.stages.length, activities: (alerts.activities ?? []).length };
+  const everything = [...alerts.conditions, ...alerts.mortality, ...alerts.feeding, ...alerts.stages, ...(alerts.activities ?? [])];
   const critical = everything.filter((alert) => alert.severity === 'critical').length;
   const watch = everything.filter((alert) => alert.severity === 'watch').length;
   // The stretch of the same length just before the chosen one, which every "vs previous period" figure is measured against.
@@ -268,6 +268,15 @@ const DashboardContent = () => {
         severity={alert.severity}
         title={withFarm(`${alert.batchNo} · ${alert.unit}`, alert.farm)}
         detail={t.alerts.overStage.replace('{over}', String(alert.over_days)).replace('{expected}', String(alert.expected_days)).replace('{stage}', alert.stage)}
+        action={batchLink(alert.batch_id)}
+      />
+    )),
+    activities: (alerts.activities ?? []).map((alert) => (
+      <AlertRow
+        key={`${alert.batch_id}-${alert.activity}`}
+        severity={alert.severity}
+        title={withFarm(`${alert.unit} · ${alert.activity} (${alert.batchNo})`, alert.farm)}
+        detail={(alert.never ? t.alerts.activityNever : t.alerts.activityLate).replace('{days}', String(alert.over_days)).replace('{every}', String(alert.frequency_days)).replace('{last}', alert.last_done ? dayjs(alert.last_done).format('D MMM') : '')}
         action={batchLink(alert.batch_id)}
       />
     )),

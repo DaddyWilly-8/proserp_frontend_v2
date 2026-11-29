@@ -77,6 +77,10 @@ const RoundView = ({ recordId, onClose }: { recordId: number; onClose: () => voi
       { label: text.labels.died, xs: 6, md: 1.5, right: true, render: (line) => num(line.quantity, 0) },
       { label: text.labels.cause, xs: 12, md: 3.5, render: (line) => line.cause },
     ],
+    activity: [
+      { label: text.activity.activity, xs: 12, md: 3, render: (line) => line.activity },
+      { label: text.activity.remarks, xs: 12, md: 2, muted: true, render: (line) => line.remarks },
+    ],
     weighing: [
       { label: text.labels.sampleSize, xs: 6, md: 2.5, right: true, render: (line) => num(line.sample_size, 0) },
       { label: text.labels.averageWeight, xs: 6, md: 2.5, right: true, render: (line) => (
@@ -98,7 +102,9 @@ const RoundView = ({ recordId, onClose }: { recordId: number; onClose: () => voi
   const viewColumns = kind === 'measurement' ? measurementColumns : [...lead, ...tail[kind]];
 
   const readingUnits = new Set((record.lines ?? []).map((line) => line.unit?.id)).size;
-  const total = record.kind === 'measurement'
+  const total = record.kind === 'activity'
+    ? text.activity.total.replace('{count}', String(record.lines_count))
+    : record.kind === 'measurement'
     ? text.messages.readingsSummary.replace('{readings}', String(record.lines_count)).replace('{units}', String(readingUnits))
     : (record.kind === 'weighing' || (record.kind === 'cost' && !finance) ? text.messages.total : text.messages.totalQuantity)
     .replace('{count}', String(record.lines_count))

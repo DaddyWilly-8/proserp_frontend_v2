@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { LoadingButton } from '@mui/lab';
-import { Alert, Button, Dialog, DialogActions, DialogContent, DialogTitle, useMediaQuery } from '@mui/material';
+import { Button, Dialog, DialogActions, DialogContent, DialogTitle, useMediaQuery } from '@mui/material';
 import { DateTimePicker } from '@mui/x-date-pickers';
 import { useJumboTheme } from '@jumbo/components/JumboTheme/hooks';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -11,6 +11,7 @@ import { useSnackbar } from 'notistack';
 import { Control, Controller, FieldValues, Path } from 'react-hook-form';
 import { useDictionary } from '@/app/[lang]/contexts/DictionaryContext';
 import { getErrorMessage } from '@/utilities/helpers/errorHandler';
+import InfoHint from '../../InfoHint';
 
 
 /**
@@ -80,7 +81,7 @@ const ActionDialog = ({ open, title, help, submitLabel, loading, disableSubmit, 
 
   return (
     <Dialog open={open} fullWidth maxWidth={maxWidth} fullScreen={belowLargeScreen} onClose={onClose}>
-      <DialogTitle textAlign='center'>{title}</DialogTitle>
+      <DialogTitle textAlign='center'>{title}{help && <InfoHint text={help} />}</DialogTitle>
       <DialogContent sx={{ pt: '10px !important' }}>
         <form
           autoComplete='off'
@@ -89,7 +90,6 @@ const ActionDialog = ({ open, title, help, submitLabel, loading, disableSubmit, 
             onSubmit();
           }}
         >
-          {help && <Alert severity='info' sx={{ mb: 2 }}>{help}</Alert>}
           {children}
           <DialogActions sx={{ mt: 1 }}>
             <Button size='small' onClick={onClose}>{common.cancel}</Button>

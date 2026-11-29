@@ -66,8 +66,19 @@ export interface BioMeasurementParameter {
 
 export type MeasurementStatus = 'ok' | 'watch' | 'critical';
 
+/** Recurring work a stage calls for, such as a net change every so many days. */
+export interface BioStageActivity {
+  id?: number;
+  name: string;
+  frequency_days: number | string;
+  grace_days?: number | string | null;
+  /** The kinds of unit it applies to; none means every unit. */
+  unit_types?: string[] | null;
+}
+
 export interface BioSpeciesTemplateStage {
   id?: number;
+  activities?: BioStageActivity[];
   name: string;
   sequence?: number;
   purpose: 'consumable' | 'bearer';

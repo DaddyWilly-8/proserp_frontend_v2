@@ -204,6 +204,8 @@ export interface BatchSummary {
   };
   animals: { initial: number; alive: number; died: number; mortality_pct: number | null; written_off: number; harvested: number };
   days: number;
+  /** What the stage calls for (a net change, say), where it stands for the cage the batch is in; empty for a closed batch. */
+  activities: { activity_id: number; activity: string; unit: string | null; frequency_days: number; last_done: string | null; due_date: string; days_until_due: number; over_days: number; never: boolean; severity: 'watch' | 'critical' | null }[];
   environment: { parameter_id: number; name: string; unit_label: string | null; decimals: number; readings: number; average: number; min: number; max: number; out_of_range: number }[];
   fcr: { batch: FcrRow | null; stages: (FcrRow & { stage_id: number; stage: string })[] };
   deaths_by_stage: { stage_id: number; name: string; start_date: string; end_date: string | null; opening_quantity: number | null; died: number; mortality_pct: number | null }[];

@@ -54,6 +54,13 @@ const buildRecordTable = (record: RoundRecord, text: any): RecordTable => {
       numeric: [false, false, false, true, true],
     };
   }
+  if (record.kind === 'activity') {
+    return {
+      head: [...head, text.activity.activity, text.activity.remarks],
+      rows: (record.lines ?? []).map((line) => [...lead(line), line.activity ?? '', line.remarks ?? '']),
+      numeric: [false, false, false, false, false],
+    };
+  }
   if (record.kind === 'measurement') {
     return {
       head: [text.labels.productionUnit, text.labels.parameter, text.labels.value, text.labels.reading],

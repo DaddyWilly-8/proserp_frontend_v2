@@ -456,7 +456,8 @@
           "conditions": "Hali",
           "mortality": "Vifo",
           "feeding": "Ulishaji",
-          "stages": "Hatua"
+          "stages": "Hatua",
+          "activities": "Shughuli"
         },
         "levels": {
           "watch": "kuangalia",
@@ -470,7 +471,9 @@
         "noFeed": "Hakuna chakula kilichorekodiwa kwa siku {days}",
         "neverFed": "Hakuna chakula kilichorekodiwa tangu kilipoanza, siku {days} zilizopita",
         "overStage": "Siku {over} zaidi ya siku {expected} zinazotarajiwa katika {stage}",
-        "farm": "Shamba: {name}"
+        "farm": "Shamba: {name}",
+        "activityLate": "Imechelewa siku {days}, hufanywa kila siku {every}, mwisho {last}",
+        "activityNever": "Imechelewa siku {days}, hufanywa kila siku {every}, bado haijarekodiwa"
       },
       "trends": {
         "fcr": "FCR (chakula kwa kilo iliyoongezeka)",
@@ -558,7 +561,13 @@
         "bandFrom": "Kuanzia uzito",
         "bandTo": "Hadi uzito",
         "rateStart": "Kiwango mwanzoni (% kwa siku)",
-        "rateEnd": "Kiwango mwishoni (% kwa siku)"
+        "rateEnd": "Kiwango mwishoni (% kwa siku)",
+        "activities": "Shughuli zinazorudiwa",
+        "activityName": "Shughuli (mf. Kubadilisha nyavu)",
+        "everyDays": "Kila (siku)",
+        "graceDays": "Ruhusa (siku)",
+        "appliesTo": "Inahusu",
+        "allUnits": "Vitengo vyote"
       },
       "trackingModes": {
         "batch": "Kwa kundi (idadi na wastani wa uzito)",
@@ -574,7 +583,8 @@
         "countLabel": "Wanyama wanaitwaje kwenye skrini, mf. samaki au kuku.",
         "depreciation": "Uchakavu ni wa mstari ulionyooka katika muda wa matumizi, hadi thamani ya kila mnyama mwishoni. Huongezwa kwenye gharama ya mazao yanayokusanywa, hivyo wanyama hubebwa kwa thamani hiyo takriban wanapouzwa au kuchinjwa.",
         "weightUnit": "Kipimo ambacho uzito huingizwa na kuonyeshwa kwa spishi hii, kama gramu kwa vifaranga na kilo kwa ng'ombe. Huhifadhiwa kwa gramu, kwa hivyo kubadilisha baadaye hakubadilishi uzito uliorekodiwa.",
-        "feedingBands": "Jedwali la mtaalamu wa chakula: kwa {animals} kutoka uzito mmoja hadi mwingine, chakula na kiwango cha kulisha (% ya uzito wa mwili kwa siku). Kiwango kinashuka kwa mstari ulionyooka kutoka kiwango cha mwanzo kwenye uzito wa chini wa kundi hadi kiwango cha mwisho kwenye uzito wa juu, hivyo kinafuata {animals} wanavyokua. Makadirio ya chakula hutumia jedwali hili kwa kila kiwango na chakula, kwa hiyo hatua huweka tu muda, uzito na vifo. Vyakula vilivyoorodheshwa pamoja hugawana chakula cha siku sawa kwa sawa."
+        "feedingBands": "Jedwali la mtaalamu wa chakula: kwa {animals} kutoka uzito mmoja hadi mwingine, chakula na kiwango cha kulisha (% ya uzito wa mwili kwa siku). Kiwango kinashuka kwa mstari ulionyooka kutoka kiwango cha mwanzo kwenye uzito wa chini wa kundi hadi kiwango cha mwisho kwenye uzito wa juu, hivyo kinafuata {animals} wanavyokua. Makadirio ya chakula hutumia jedwali hili kwa kila kiwango na chakula, kwa hiyo hatua huweka tu muda, uzito na vifo. Vyakula vilivyoorodheshwa pamoja hugawana chakula cha siku sawa kwa sawa.",
+        "activities": "Kazi ambayo hatua hii inahitaji mara kwa mara, kama kubadilisha nyavu. Weka mara ngapi ifanyike na siku ngapi za ruhusa. Wafanyakazi huirekodi kupitia Rekodi za Kila Siku, Shughuli, na kundi lililochelewa huonekana chini ya Linahitaji Uangalizi kwenye dashibodi. Acha \"Inahusu\" wazi kwa vitengo vyote, au chagua aina za vitengo vinavyohitaji."
       },
       "buttons": {
         "addStage": "Ongeza hatua",
@@ -582,7 +592,9 @@
         "moveUp": "Juu",
         "moveDown": "Chini",
         "addBand": "Ongeza kiwango cha uzito",
-        "removeBand": "Ondoa kiwango"
+        "removeBand": "Ondoa kiwango",
+        "addActivity": "Ongeza shughuli",
+        "removeActivity": "Ondoa shughuli"
       },
       "messages": {
         "deleteContent": "Una uhakika unataka kufuta kielelezo hiki cha spishi?"
@@ -592,7 +604,9 @@
         "stageNameRequired": "Jina la hatua linahitajika",
         "atLeastOneStage": "Ongeza angalau hatua moja",
         "mortalityRange": "Weka asilimia kati ya 0 na 100",
-        "numberInvalid": "Weka namba ya sifuri au zaidi"
+        "numberInvalid": "Weka namba ya sifuri au zaidi",
+        "activityNameRequired": "Taja shughuli",
+        "activityEvery": "Weka mara ngapi, kwa siku nzima (1 au zaidi)"
       },
       "searchPlaceholder": "Tafuta kwa jina la spishi",
       "weightUnits": {
@@ -754,6 +768,20 @@
           "legend": "Kila nukta ni usomaji, katika kitengo ambacho kundi lilikuwemo wakati huo: kijani ni ndani ya mipaka, rangi ya machungwa ni kufuatilia, nyekundu ni hatari. Mistari yenye vipande inaonyesha mwanzo wa kila hatua.",
           "watch": "Kufuatilia nje ya {range}.",
           "critical": "Hatari nje ya {range}."
+        },
+        "activities": {
+          "title": "Shughuli zinazorudiwa",
+          "help": "Kazi ambayo hatua hii inahitaji mara kwa mara, kama kubadilisha nyavu, pamoja na mara ya mwisho ilipofanyika kwenye kizimba hiki na lini inastahili. Huchelewa tarehe yake na siku za ruhusa zikipita. Irekodi kupitia Rekodi za Kila Siku, Shughuli.",
+          "activity": "Shughuli",
+          "unit": "Kizimba",
+          "every": "Kila",
+          "days": "siku {days}",
+          "lastDone": "Mwisho ilifanyika",
+          "never": "Bado haijarekodiwa",
+          "nextDue": "Inayofuata",
+          "late": "Imechelewa siku {days}",
+          "dueToday": "sasa",
+          "inDays": "baada ya siku {days}"
         }
       },
       "tabs": {
@@ -866,9 +894,14 @@
           "requiredUnit": "Hamishia",
           "mustMove": "{unit} hakijaandaliwa kwa hatua ya {stage}, hivyo kundi lazima lihamishiwe kitengo kilichoandaliwa.",
           "title": "Nenda Hatua Inayofuata",
-          "help": "Hatua ya sasa inafungwa kwa idadi iliyo hai. Unaweza pia kuhamishia kundi kwenye kitengo kingine hapohapo.",
+          "help": "Hatua ya sasa hufungwa kwa idadi ya sasa. Kama wachache walifika hatua inayofuata, taja idadi na tofauti hurekodiwa kama vifo katika hatua inayofungwa. Unaweza pia kuhamisha kundi kwenye kitengo kingine kwa hatua hiyo hiyo.",
           "optionalUnit": "Hamisha pia hadi (si lazima)",
-          "closingWeight": "Wastani wa uzito sasa (si lazima)"
+          "closingWeight": "Wastani wa uzito sasa (si lazima)",
+          "carried": "{animals} wangapi walifika? (hiari)",
+          "carriedLoss": "{count} watarekodiwa kama vifo katika {stage}.",
+          "carriedMin": "Angalau mmoja lazima afike",
+          "carriedMax": "Isizidi {count} waliopo kwenye kundi",
+          "carriedHelp": "Idadi ya {animals} waliofika hatua inayofuata. Acha wazi kama wote {count} wanahamia. Kama wachache walifika, tofauti hurekodiwa kama vifo katika hatua inayofungwa, kwa tarehe ya kuhamia, hivyo huhesabiwa dhidi ya vifo vya kawaida vya hatua hiyo. Kutendua uhamisho huvirudisha vifo hivyo."
         },
         "input": {
           "title": "Chakula / Dawa",
@@ -1025,7 +1058,8 @@
         "cost": "Gharama",
         "feeding": "Ulishaji na Dawa",
         "mortality": "Vifo",
-        "weighing": "Sampuli za Uzito"
+        "weighing": "Sampuli za Uzito",
+        "activity": "Shughuli"
       },
       "edit": {
         "measurement": "Hariri {recordNo}",
@@ -1034,7 +1068,8 @@
         "cost": "Hariri {recordNo}",
         "feeding": "Hariri {recordNo}",
         "mortality": "Hariri {recordNo}",
-        "weighing": "Hariri {recordNo}"
+        "weighing": "Hariri {recordNo}",
+        "activity": "Hariri {recordNo}"
       },
       "new": {
         "measurement": "Rekodi Mpya ya Vipimo",
@@ -1043,7 +1078,8 @@
         "cost": "Rekodi Mpya ya Gharama",
         "feeding": "Rekodi Mpya ya Ulishaji",
         "mortality": "Rekodi Mpya ya Vifo",
-        "weighing": "Rekodi Mpya ya Sampuli za Uzito"
+        "weighing": "Rekodi Mpya ya Sampuli za Uzito",
+        "activity": "Rekodi Mpya ya Shughuli"
       },
       "searchPlaceholder": "Tafuta kwa namba ya rekodi",
       "labels": {
@@ -1109,7 +1145,8 @@
         "costPlain": "Imewekwa kwenye vitengo {count}",
         "feeding": "{product}: {quantity} {unit} kwa vitengo {count}",
         "mortality": "{quantity} wamekufa katika vitengo {count}",
-        "weighing": "Vitengo {count} vimepimwa"
+        "weighing": "Vitengo {count} vimepimwa",
+        "activity": "Vizimba {count} vimerekodiwa"
       },
       "messages": {
         "groupEmpty": "Hakuna kitengo katika kikundi hiki kinachoweza kupokea vipimo hivi (au vyote tayari viko kwenye orodha).",
@@ -1189,6 +1226,23 @@
           "feed": "Kwa chakula kilichotolewa"
         },
         "units": "Vitengo"
+      },
+      "activity": {
+        "activity": "Shughuli",
+        "remarks": "Maelezo",
+        "help": "Chagua kazi iliyofanyika, kama kubadilisha nyavu, kisha weka alama kwenye vizimba vilivyofanyiwa. Vizimba vinaorodheshwa kulingana na kinachohitajika na hatua ya kila kundi. Kizimba kilichoonyeshwa kuchelewa kimepita tarehe yake na siku za ruhusa; \"Chagua vyote vilivyochelewa\" huviwekea alama. Kazi huhesabiwa tangu mara ya mwisho iliporekodiwa kwenye kizimba.",
+        "noneSet": "Bado hakuna shughuli zilizowekwa kwa hatua za makundi yako yaliyo wazi. Ziongeze kwenye kiolezo cha spishi, chini ya kila hatua.",
+        "search": "Tafuta kizimba au kundi",
+        "onlyLate": "Vilivyochelewa tu ({count})",
+        "selectLate": "Chagua vyote vilivyochelewa",
+        "selectShown": "Chagua vinavyoonyeshwa",
+        "clear": "Futa",
+        "noCages": "Hakuna vizimba vya kuonyesha.",
+        "late": "Imechelewa siku {days}",
+        "dueOn": "Tarehe {date}",
+        "neverLogged": "Bado haijarekodiwa",
+        "lastDone": "Mwisho ilifanyika {date}",
+        "total": "Vizimba {count} vimechaguliwa"
       }
     },
     "farmFirst": {

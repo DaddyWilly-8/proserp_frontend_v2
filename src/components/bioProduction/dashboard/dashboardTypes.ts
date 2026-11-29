@@ -51,6 +51,22 @@ export interface StageAlert {
   severity: AlertSeverity;
 }
 
+/** Recurring stage work (a net change, say) that is overdue for a batch's cage. */
+export interface ActivityAlert {
+  farm?: string | null;
+  batch_id: number;
+  batchNo: string;
+  unit: string;
+  stage: string;
+  activity: string;
+  frequency_days: number;
+  last_done: string | null;
+  due_date: string;
+  over_days: number;
+  never: boolean;
+  severity: AlertSeverity;
+}
+
 export interface Dashboard {
   farms: { id: number; name: string }[];
   generated_at: string;
@@ -69,7 +85,7 @@ export interface Dashboard {
     produce: { product: string; quantity: number }[];
   };
   occupancy: { type: string; total: number; in_use: number }[];
-  alerts: { conditions: ConditionAlert[]; mortality: MortalityAlert[]; feeding: FeedingAlert[]; stages: StageAlert[] };
+  alerts: { conditions: ConditionAlert[]; mortality: MortalityAlert[]; feeding: FeedingAlert[]; stages: StageAlert[]; activities: ActivityAlert[] };
   activity: { id: number; recordNo: string; kind: string; farm?: string | null; record_date: string; lines_count: number; creator: string | null }[];
 }
 

@@ -120,6 +120,7 @@ export const ICONS = {
   harvestRound: GrassOutlined,
   produceRound: EggAltOutlined,
   measurementsRound: ThermostatOutlined,
+  activitiesRound: EventRepeatOutlined,
   measurementParameters: ScienceOutlined,
   productionUnits: WaterOutlined,
   unitGroups: AccountTreeOutlined,

@@ -456,7 +456,8 @@
           "conditions": "Conditions",
           "mortality": "Mortality",
           "feeding": "Feeding",
-          "stages": "Stages"
+          "stages": "Stages",
+          "activities": "Activities"
         },
         "levels": {
           "watch": "watch",
@@ -470,7 +471,9 @@
         "noFeed": "No feed recorded for {days} days",
         "neverFed": "No feed recorded since it started, {days} days ago",
         "overStage": "{over} days past the expected {expected} days in {stage}",
-        "farm": "Farm: {name}"
+        "farm": "Farm: {name}",
+        "activityLate": "{days} days late, due every {every} days, last done {last}",
+        "activityNever": "{days} days late, due every {every} days, not logged yet"
       },
       "trends": {
         "fcr": "FCR (feed per kg gained)",
@@ -558,7 +561,13 @@
         "bandFrom": "From weight",
         "bandTo": "To weight",
         "rateStart": "Rate at start (% a day)",
-        "rateEnd": "Rate at end (% a day)"
+        "rateEnd": "Rate at end (% a day)",
+        "activities": "Recurring activities",
+        "activityName": "Activity (e.g. Net change)",
+        "everyDays": "Every (days)",
+        "graceDays": "Grace (days)",
+        "appliesTo": "Applies to",
+        "allUnits": "All units"
       },
       "trackingModes": {
         "batch": "By batch (counts and average weight)",
@@ -574,7 +583,8 @@
         "countLabel": "What the animals are called on screens, e.g. fish or birds.",
         "depreciation": "Depreciation is a straight line over the useful life, down to the value per head at the end. It is added to the cost of the produce collected, so the animals are carried at roughly that value when they are sold or slaughtered.",
         "weightUnit": "The unit weights are entered and shown in for this species, such as grams for fingerlings and kilograms for cattle. They are stored in grams, so changing it later does not alter any weight already recorded.",
-        "feedingBands": "The feed expert's table: for {animals} from one weight up to another, the feed and the feeding rate (% of body weight a day). The rate slides in a straight line from the start rate at the band's lower weight to the end rate at its upper weight, so it follows the {animals} as they grow. The feed projection uses this table for every rate and feed, so the stages only set timing, weights and mortality. Feeds listed together share the day's feed equally."
+        "feedingBands": "The feed expert's table: for {animals} from one weight up to another, the feed and the feeding rate (% of body weight a day). The rate slides in a straight line from the start rate at the band's lower weight to the end rate at its upper weight, so it follows the {animals} as they grow. The feed projection uses this table for every rate and feed, so the stages only set timing, weights and mortality. Feeds listed together share the day's feed equally.",
+        "activities": "Work this stage calls for again and again, such as changing the nets. Set how often it should be done and how many days of grace to allow. Staff log it from Daily Records, Activities, and a batch that is late appears under Needs attention on the dashboard. Leave \"Applies to\" empty for every unit, or pick the kinds of unit that need it."
       },
       "buttons": {
         "addStage": "Add stage",
@@ -582,7 +592,9 @@
         "moveUp": "Move up",
         "moveDown": "Move down",
         "addBand": "Add weight band",
-        "removeBand": "Remove band"
+        "removeBand": "Remove band",
+        "addActivity": "Add activity",
+        "removeActivity": "Remove activity"
       },
       "messages": {
         "deleteContent": "Are you sure you want to delete this species template?"
@@ -592,7 +604,9 @@
         "stageNameRequired": "Stage name is required",
         "atLeastOneStage": "Add at least one stage",
         "mortalityRange": "Enter a percentage between 0 and 100",
-        "numberInvalid": "Enter a number of zero or more"
+        "numberInvalid": "Enter a number of zero or more",
+        "activityNameRequired": "Name the activity",
+        "activityEvery": "Enter how often, in whole days (1 or more)"
       },
       "searchPlaceholder": "Search by species name",
       "weightUnits": {
@@ -754,6 +768,20 @@
           "legend": "Each dot is a reading, in the unit the batch was in at the time: green is within limits, amber is to watch, red is critical. Dashed lines mark the start of each stage.",
           "watch": "Watch outside {range}.",
           "critical": "Critical outside {range}."
+        },
+        "activities": {
+          "title": "Recurring activities",
+          "help": "Work this stage calls for again and again, such as changing the nets, with when it was last done in this cage and when it falls due. It is late once the due date and its grace days have passed. Log it from Daily Records, Activities.",
+          "activity": "Activity",
+          "unit": "Cage",
+          "every": "Every",
+          "days": "{days} days",
+          "lastDone": "Last done",
+          "never": "Not logged yet",
+          "nextDue": "Next due",
+          "late": "{days} days late",
+          "dueToday": "due now",
+          "inDays": "in {days} days"
         }
       },
       "tabs": {
@@ -866,9 +894,14 @@
           "requiredUnit": "Move to",
           "mustMove": "{unit} is not set up for the {stage} stage, so the batch must move to a unit that is.",
           "title": "Move to the Next Stage",
-          "help": "The current stage closes at the live count. Optionally move the batch to another unit in the same step.",
+          "help": "The current stage closes at the live count. If fewer made it to the next stage, say how many and the difference is recorded as deaths in the stage that is closing. Optionally move the batch to another unit in the same step.",
           "optionalUnit": "Also move to (optional)",
-          "closingWeight": "Average weight now (optional)"
+          "closingWeight": "Average weight now (optional)",
+          "carried": "How many {animals} made it? (optional)",
+          "carriedLoss": "{count} will be recorded as deaths in {stage}.",
+          "carriedMin": "At least one must make it",
+          "carriedMax": "No more than the {count} in the batch",
+          "carriedHelp": "How many {animals} made it to the next stage. Leave it empty if all {count} move on. If fewer made it, the difference is recorded as deaths in the stage that is closing, dated the day of the move, so it counts against that stage's normal mortality. Undoing the move takes those deaths back."
         },
         "input": {
           "title": "Feed / Medication",
@@ -1025,7 +1058,8 @@
         "cost": "Costs",
         "feeding": "Feeding and Medication",
         "mortality": "Mortality",
-        "weighing": "Weight Samples"
+        "weighing": "Weight Samples",
+        "activity": "Activities"
       },
       "edit": {
         "measurement": "Edit {recordNo}",
@@ -1034,7 +1068,8 @@
         "cost": "Edit {recordNo}",
         "feeding": "Edit {recordNo}",
         "mortality": "Edit {recordNo}",
-        "weighing": "Edit {recordNo}"
+        "weighing": "Edit {recordNo}",
+        "activity": "Edit {recordNo}"
       },
       "new": {
         "measurement": "New Measurement Record",
@@ -1043,7 +1078,8 @@
         "cost": "New Cost Record",
         "feeding": "New Feeding Record",
         "mortality": "New Mortality Record",
-        "weighing": "New Weight Sample Record"
+        "weighing": "New Weight Sample Record",
+        "activity": "New Activity Record"
       },
       "searchPlaceholder": "Search by record number",
       "labels": {
@@ -1109,7 +1145,8 @@
         "costPlain": "Charged to {count} units",
         "feeding": "{product}: {quantity} {unit} to {count} units",
         "mortality": "{quantity} died in {count} units",
-        "weighing": "{count} units weighed"
+        "weighing": "{count} units weighed",
+        "activity": "{count} cages recorded"
       },
       "messages": {
         "groupEmpty": "No unit here holds a batch that can take these readings (or all of them are already on the list).",
@@ -1189,6 +1226,23 @@
           "feed": "By feed given"
         },
         "units": "Units"
+      },
+      "activity": {
+        "activity": "Activity",
+        "remarks": "Remarks",
+        "help": "Pick the work that was done, such as a net change, then tick the cages it was done in. Cages are listed from what each batch's stage calls for. A cage shown as late is past its due date plus its grace days; \"Select all late\" ticks them for you. The work is counted from the last time it was logged in the cage.",
+        "noneSet": "No activities are set for the stages of your open batches yet. Add them on the species template, under each stage.",
+        "search": "Find a cage or batch",
+        "onlyLate": "Late only ({count})",
+        "selectLate": "Select all late",
+        "selectShown": "Select shown",
+        "clear": "Clear",
+        "noCages": "No cages to show.",
+        "late": "{days} days late",
+        "dueOn": "Due {date}",
+        "neverLogged": "Not logged yet",
+        "lastDone": "Last done {date}",
+        "total": "{count} cages selected"
       }
     },
     "farmFirst": {

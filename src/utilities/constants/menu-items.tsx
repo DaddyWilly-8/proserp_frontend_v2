@@ -259,6 +259,12 @@ export async function getMenus(locale: string) {
               type: 'nav-item',
               icon: icon('measurementsRound'),
             },
+            {
+              uri: `/${locale}/bioProduction/rounds/activities`,
+              label: sidebar.menuItem.activitiesRound,
+              type: 'nav-item',
+              icon: icon('activitiesRound'),
+            },
           ],
         },
         {

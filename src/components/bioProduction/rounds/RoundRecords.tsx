@@ -13,6 +13,7 @@ import { useBioAccess } from '../useBioAccess';
 import FarmFirstPage, { useBioFarm } from '../FarmFirstPage';
 import { roundServices } from '../bio-production-services';
 import { BioFormProps } from '../types';
+import ActivityForm from './ActivityForm';
 import MeasurementForm from './MeasurementForm';
 import RoundForm from './RoundForm';
 import RoundListItem from './RoundListItem';
@@ -40,7 +41,7 @@ const RecordsList = ({ mode }: { mode: RoundMode }) => {
   const service = React.useCallback((params: Record<string, unknown>) => roundServices.getList({ ...params, kind: mode }), [mode]);
   const renderItem = React.useCallback((record: RoundRecord) => <RoundListItem record={record} queryKey={`bioDailyRecords-${mode}`} />, [mode]);
   const Form = useMemo(() => {
-    const ModeForm = (props: BioFormProps<RoundRecord>) => (mode === 'measurement' ? <MeasurementForm {...props} /> : <RoundForm mode={mode} {...props} />);
+    const ModeForm = (props: BioFormProps<RoundRecord>) => (mode === 'measurement' ? <MeasurementForm {...props} /> : mode === 'activity' ? <ActivityForm {...props} /> : <RoundForm mode={mode} {...props} />);
 
     return ModeForm;
   }, [mode]);

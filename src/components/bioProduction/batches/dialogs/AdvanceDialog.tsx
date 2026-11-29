@@ -2,8 +2,10 @@
 
 import React from 'react';
 import { toGrams, withUnit } from '../../weightUnit';
+import { animalText } from '../../animalText';
+import InfoHint from '../../InfoHint';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { Grid, TextField } from '@mui/material';
+import { Grid, Stack, TextField } from '@mui/material';
 import { Controller, useForm } from 'react-hook-form';
 import * as yup from 'yup';
 import { useDictionary } from '@/app/[lang]/contexts/DictionaryContext';
@@ -26,11 +28,14 @@ const AdvanceDialog = ({ batch, open, onClose }: DialogProps) => {
     production_unit_id: yup.number().transform((value, original) => (original === '' ? null : value)).nullable(),
     average_weight_g: yup.number().transform((value, original) => (original === '' || original == null ? null : value))
       .nullable().moreThan(0, text.validation.numberInvalid).typeError(text.validation.numberInvalid),
+    // How many made it to the next stage; empty means all of them.
+    quantity: yup.number().transform((value, original) => (original === '' || original == null ? null : value)).nullable()
+      .integer(text.validation.numberInvalid).min(1, dialog.carriedMin).max(batch.current_quantity, dialog.carriedMax.replace('{count}', batch.current_quantity.toLocaleString())).typeError(text.validation.numberInvalid),
     remarks: yup.string().nullable(),
   });
   const { register, handleSubmit, control, reset, watch, formState: { errors } } = useForm({
     resolver: yupResolver(schema) as any,
-    defaultValues: { date: nowStamp(), production_unit_id: '' as any, average_weight_g: '' as any, remarks: '' },
+    defaultValues: { date: nowStamp(), production_unit_id: '' as any, average_weight_g: '' as any, quantity: '' as any, remarks: '' },
   });
 
   const { mutate, isPending } = useBatchAction(batch.id, batchServices.advanceStage, () => { reset(); onClose(); });
@@ -46,10 +51,12 @@ const AdvanceDialog = ({ batch, open, onClose }: DialogProps) => {
   const currentUnit = units?.data.find((unit) => unit.id === batch.production_unit_id);
   const mustMove = !!nextStage && !unitSuits(currentUnit, batch.species_template_id, nextStage.name);
   const chosenUnit = watch('production_unit_id');
+  const carried = watch('quantity') as unknown as string | number | null;
+  const left = carried === '' || carried == null || Number.isNaN(Number(carried)) ? 0 : batch.current_quantity - Number(carried);
 
   return (
     <ActionDialog open={open} title={dialog.title} help={dialog.help} loading={isPending} disableSubmit={mustMove && !chosenUnit} onClose={onClose}
-      onSubmit={handleSubmit((data: any) => mutate({ id: batch.id, ...data, average_weight_g: data.average_weight_g == null || data.average_weight_g === '' ? data.average_weight_g : toGrams(Number(data.average_weight_g), batch.species_template?.weight_unit) }))}>
+      onSubmit={handleSubmit((data: any) => mutate({ id: batch.id, ...data, quantity: data.quantity == null || data.quantity === '' ? undefined : data.quantity, average_weight_g: data.average_weight_g == null || data.average_weight_g === '' ? data.average_weight_g : toGrams(Number(data.average_weight_g), batch.species_template?.weight_unit) }))}>
       <Grid container spacing={2}>
         <Grid size={{ xs: 12, md: 6 }}>
           <FormDate control={control} name='date' label={text.labels.date} minDate={batch.start_date} />
@@ -57,6 +64,15 @@ const AdvanceDialog = ({ batch, open, onClose }: DialogProps) => {
         <Grid size={{ xs: 12, md: 6 }}>
           <TextField type='number' size='small' fullWidth label={withUnit(dialog.closingWeight, batch.species_template?.weight_unit)} error={!!errors.average_weight_g}
             slotProps={{ htmlInput: { step: 'any' } }} helperText={errors.average_weight_g?.message as string} {...register('average_weight_g')} />
+        </Grid>
+        <Grid size={12}>
+          <Stack direction='row' alignItems='flex-start' spacing={0.5}>
+            <TextField type='number' size='small' fullWidth label={animalText(dialog.carried, batch.species_template?.count_label)} error={!!errors.quantity}
+              slotProps={{ htmlInput: { step: 1, min: 1, max: batch.current_quantity } }}
+              helperText={(errors.quantity?.message as string) ?? (left > 0 ? animalText(dialog.carriedLoss, batch.species_template?.count_label).replace('{count}', left.toLocaleString()).replace('{stage}', batch.current_stage?.name ?? '') : undefined)}
+              {...register('quantity')} />
+            <InfoHint text={animalText(dialog.carriedHelp, batch.species_template?.count_label).replace('{count}', batch.current_quantity.toLocaleString())} />
+          </Stack>
         </Grid>
         <Grid size={12}>
           <Controller name='production_unit_id' control={control} render={({ field }) => (
