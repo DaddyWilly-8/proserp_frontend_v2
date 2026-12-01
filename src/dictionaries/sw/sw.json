@@ -633,6 +633,8 @@
     "addDesignation": "Ongeza Cheo",
     "addEmployee": "Ongeza Mfanyakazi",
     "addEmployeeAllowance": "Ongeza Posho ya Mfanyakazi",
+    "bulkEmployeeAllowances": "Pakia Posho",
+    "assignEmployeeAllowances": "Gawa Posho",
     "addEmployeeDeduction": "Ongeza Makato ya Mfanyakazi",
     "addEmployeeEmployerContribution": "Ongeza Mchango wa Mwajiri kwa Mfanyakazi",
     "addEmployerContributionType": "Ongeza Aina ya Mchango wa Mwajiri",

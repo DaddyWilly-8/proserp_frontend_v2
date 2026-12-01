@@ -5,6 +5,9 @@ import {
   ButtonGroup,
   Dialog,
   IconButton,
+  ListItemText,
+  Menu,
+  MenuItem,
   Tooltip,
   alpha,
   useMediaQuery,
@@ -16,6 +19,8 @@ import humanResourcesServices from '../humanResourcesServices';
 import { DepartmentsProvider } from '../departments/DepartmentsProvider';
 import EmployeeForm from './EmployeeForm';
 import EmployeeOnboardingDialog from './EmployeeOnboardingDialog';
+import EmployeeAllowanceBulkAssignDialog from './profile/employeeAllowances/EmployeeAllowanceBulkAssignDialog';
+import EmployeeAllowanceBulkUploadDialog from './profile/employeeAllowances/EmployeeAllowanceBulkUploadDialog';
 import { useDictionary } from '@/app/[lang]/contexts/DictionaryContext';
 
 const getErrorMessage = (error: any, fallback: string) => {
@@ -62,6 +67,9 @@ const EmployeeActionTail = () => {
   const dictionary = useDictionary();
   const [openDialog, setOpenDialog] = useState(false);
   const [openOnboardingDialog, setOpenOnboardingDialog] = useState(false);
+  const [openBulkAllowancesDialog, setOpenBulkAllowancesDialog] = useState(false);
+  const [openAssignAllowanceDialog, setOpenAssignAllowanceDialog] = useState(false);
+  const [excelMenuAnchor, setExcelMenuAnchor] = useState<null | HTMLElement>(null);
   const { theme } = useJumboTheme();
   const belowLargeScreen = useMediaQuery(theme.breakpoints.down('lg'));
   const { enqueueSnackbar } = useSnackbar();
@@ -108,6 +116,57 @@ const EmployeeActionTail = () => {
       >
         <EmployeeOnboardingDialog setOpenDialog={setOpenOnboardingDialog} />
       </Dialog>
+      <Dialog
+        open={openBulkAllowancesDialog}
+        fullWidth
+        maxWidth='sm'
+        onClose={() => setOpenBulkAllowancesDialog(false)}
+      >
+        <EmployeeAllowanceBulkUploadDialog
+          onClose={() => setOpenBulkAllowancesDialog(false)}
+        />
+      </Dialog>
+      <Dialog
+        open={openAssignAllowanceDialog}
+        fullWidth
+        maxWidth='sm'
+        fullScreen={belowLargeScreen}
+        onClose={() => setOpenAssignAllowanceDialog(false)}
+      >
+        <EmployeeAllowanceBulkAssignDialog
+          onClose={() => setOpenAssignAllowanceDialog(false)}
+        />
+      </Dialog>
+      <Menu
+        anchorEl={excelMenuAnchor}
+        open={!!excelMenuAnchor}
+        onClose={() => setExcelMenuAnchor(null)}
+      >
+        <MenuItem
+          onClick={() => {
+            setExcelMenuAnchor(null);
+            setOpenOnboardingDialog(true);
+          }}
+        >
+          <ListItemText>{dictionary.tooltips.employeeOnboardingImport}</ListItemText>
+        </MenuItem>
+        <MenuItem
+          onClick={() => {
+            setExcelMenuAnchor(null);
+            setOpenBulkAllowancesDialog(true);
+          }}
+        >
+          <ListItemText>{dictionary.tooltips.bulkEmployeeAllowances}</ListItemText>
+        </MenuItem>
+        <MenuItem
+          onClick={() => {
+            setExcelMenuAnchor(null);
+            setOpenAssignAllowanceDialog(true);
+          }}
+        >
+          <ListItemText>{dictionary.tooltips.assignEmployeeAllowances}</ListItemText>
+        </MenuItem>
+      </Menu>
       <ButtonGroup
         variant='outlined'
         size='small'
@@ -121,7 +180,7 @@ const EmployeeActionTail = () => {
       >
         <Tooltip title={dictionary.tooltips.employeeOnboardingImport}>
           <IconButton
-            onClick={() => setOpenOnboardingDialog(true)}
+            onClick={(event) => setExcelMenuAnchor(event.currentTarget)}
             sx={{
               color: '#217346',
               '&:hover': {

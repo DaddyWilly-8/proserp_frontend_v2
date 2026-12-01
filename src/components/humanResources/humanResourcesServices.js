@@ -557,6 +557,25 @@ humanResourcesServices.deleteEmployerContributionType = async ({ id, force = fal
 // ============================================
 // EMPLOYEE ALLOWANCES
 // ============================================
+humanResourcesServices.bulkAssignEmployeeAllowances = async (payload) => {
+    const { data } = await axios.post('/api/humanResources/employeeAllowances/bulk-assign', payload);
+    return data;
+};
+
+humanResourcesServices.downloadEmployeeAllowancesTemplate = async () => {
+    const { data } = await axios.post('/api/humanResources/employeeAllowances/excel-template', {}, {
+        responseType: 'blob',
+    });
+    return data;
+};
+
+humanResourcesServices.importEmployeeAllowancesExcel = async (file) => {
+    const { data } = await axios.post('/api/humanResources/employeeAllowances/import-excel', file, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+    });
+    return data;
+};
+
 humanResourcesServices.getEmployeeAllowancesList = async (params = {}) => {
     const { page = 1, limit = 20, ...queryParams } = params;
     const { data } = await axios.get('/api/humanResources/employeeAllowances', {
