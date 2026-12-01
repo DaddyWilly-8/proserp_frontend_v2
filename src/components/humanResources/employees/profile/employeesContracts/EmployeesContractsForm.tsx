@@ -73,7 +73,7 @@ const EmployeesContractsForm = ({
   const contractOptions = [
     { label: dictionary.humanResources.employeesContracts.contractTypes.permanent, value: 'permanent' },
     { label: dictionary.humanResources.employeesContracts.contractTypes.fixed_term, value: 'fixed_term' },
-    { label: dictionary.humanResources.employeesContracts.contractTypes.specific_task, value: 'specific_task' },
+    { label: dictionary.humanResources.employeesContracts.contractTypes.specified, value: 'specified' },
     { label: dictionary.humanResources.employeesContracts.contractTypes.probation, value: 'probation' },
   ];
 

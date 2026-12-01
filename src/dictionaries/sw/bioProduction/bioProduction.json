@@ -654,7 +654,7 @@
       "actions": {
         "mortality": "Rekodi vifo",
         "weight": "Sampuli ya uzito",
-        "input": "Chakula / dawa",
+        "input": "Pembejeo",
         "expense": "Ongeza gharama",
         "transfer": "Hamisha kitengo",
         "advance": "Hatua inayofuata",
@@ -904,8 +904,8 @@
           "carriedHelp": "Idadi ya {animals} waliofika hatua inayofuata. Acha wazi kama wote {count} wanahamia. Kama wachache walifika, tofauti hurekodiwa kama vifo katika hatua inayofungwa, kwa tarehe ya kuhamia, hivyo huhesabiwa dhidi ya vifo vya kawaida vya hatua hiyo. Kutendua uhamisho huvirudisha vifo hivyo."
         },
         "input": {
-          "title": "Chakula / Dawa",
-          "editTitle": "Hariri chakula / dawa",
+          "title": "Pembejeo",
+          "editTitle": "Hariri pembejeo",
           "type": "Aina",
           "reason": "Sababu (mf. matibabu ya)",
           "store": "Stoo",

@@ -654,7 +654,7 @@
       "actions": {
         "mortality": "Record mortality",
         "weight": "Weight sample",
-        "input": "Feed / medication",
+        "input": "Inputs",
         "expense": "Add cost",
         "transfer": "Move unit",
         "advance": "Next stage",
@@ -904,8 +904,8 @@
           "carriedHelp": "How many {animals} made it to the next stage. Leave it empty if all {count} move on. If fewer made it, the difference is recorded as deaths in the stage that is closing, dated the day of the move, so it counts against that stage's normal mortality. Undoing the move takes those deaths back."
         },
         "input": {
-          "title": "Feed / Medication",
-          "editTitle": "Edit feed / medication",
+          "title": "Inputs",
+          "editTitle": "Edit inputs",
           "type": "Type",
           "reason": "Reason (e.g. treatment for)",
           "store": "Store",

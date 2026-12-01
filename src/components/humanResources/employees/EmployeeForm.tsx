@@ -85,6 +85,10 @@ const getOptions = (t: any) => {
     { label: t.employmentTypes.full_time, value: 'full_time' },
     { label: t.employmentTypes.part_time, value: 'part_time' },
     { label: t.employmentTypes.casual, value: 'casual' },
+    { label: t.employmentTypes.contractual, value: 'contractual' },
+    { label: t.employmentTypes.special_task, value: 'special_task' },
+    { label: t.employmentTypes.permanent, value: 'permanent' },
+    { label: t.employmentTypes.specific_term, value: 'specific_term' },
   ];
   const RESIDENCE_STATUS_OPTIONS: OptionType[] = [
     { label: t.residenceStatuses.resident, value: 'resident' },
@@ -94,7 +98,7 @@ const getOptions = (t: any) => {
     { label: t.contractTypes.permanent, value: 'permanent' },
     { label: t.contractTypes.fixed_term, value: 'fixed_term' },
     { label: t.contractTypes.probation, value: 'probation' },
-    { label: t.contractTypes.specific_task, value: 'specific_task' },
+    { label: t.contractTypes.specified, value: 'specified' },
   ];
   return {
     GENDER_OPTIONS,

@@ -10,7 +10,11 @@
     "employmentTypes": {
       "full_time": "Full Time",
       "part_time": "Part Time",
-      "casual": "Casual"
+      "casual": "Casual",
+      "contractual": "Contractual",
+      "special_task": "Special Task",
+      "permanent": "Permanent",
+      "specific_term": "Specific Term"
     },
     "residenceStatuses": {
       "resident": "Resident",
@@ -20,7 +24,8 @@
       "permanent": "Permanent",
       "fixed_term": "Fixed Term",
       "probation": "Probation",
-      "specific_task": "Specific Task"
+      "specific_task": "Specific Task",
+      "specified": "Specified"
     },
     "options": {
       "gender": {

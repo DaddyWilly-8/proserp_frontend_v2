@@ -85,6 +85,7 @@
       "permanent": "Permanent",
       "fixed_term": "Fixed",
       "specific_task": "Specific",
+      "specified": "Specified",
       "probation": "Probation"
     },
     "payBasis": {
