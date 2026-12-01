@@ -238,25 +238,15 @@ function InventoryTransferForm({ toggleOpen, transfer = null, type }) {
               { (type === 'external' || transfer?.type === 'External') &&
                   <Grid size={{xs: 12, md: 6, lg: 6}}>
                     <Div sx={{ mt: 1 }}>
-                      <Autocomplete
-                        multiple={false}
-                        id="checkboxes-stores"
-                        options={stores.filter((store) => store.id !== activeStore.id)}
-                        isOptionEqualToValue={(option, value) => option.id === value.id}
-                        getOptionLabel={(option) => option.name}
+                      {/* Sub stores (e.g. a tank under a depot) can receive an external transfer directly */}
+                      <StoreSelector
+                        allowSubStores={true}
+                        excludeStores={[activeStore]}
                         defaultValue={!!transfer ? transfer.destination_store : null}
-                        renderInput={(params) => (
-                          <TextField
-                            {...params}
-                            label={dictionary.forms.stores.inventoryTransfer.labels.destination}
-                            size="small"
-                            fullWidth
-                            error={!!errors.destination_store_id}
-                            helperText={errors.destination_store_id?.message}
-                          />
-                        )}
-                        onChange={(e, newValue) => {
-                          setValue(`destination_store_id`, newValue ? newValue.id : null, {
+                        label={dictionary.forms.stores.inventoryTransfer.labels.destination}
+                        frontError={errors.destination_store_id}
+                        onChange={(newValue) => {
+                          setValue('destination_store_id', newValue ? newValue.id : null, {
                             shouldValidate: true,
                             shouldDirty: true,
                           });
