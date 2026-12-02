@@ -2,6 +2,7 @@ import { readableDate } from '@/app/helpers/input-sanitization-helpers';
 import { Document, Page, Text, View } from '@react-pdf/renderer';
 import pdfStyles from '../../../pdf/pdf-styles';
 import PdfLogo from '../../../pdf/PdfLogo';
+import { zeroIfNegligible } from '@/lib/utils/amounts';
 
 const getBucketColumns = (currentLabel: string) => [
   { key: 'current', label: currentLabel },
@@ -12,7 +13,7 @@ const getBucketColumns = (currentLabel: string) => [
 ];
 
 const money = (value: number = 0) =>
-  (value || 0).toLocaleString('en-US', {
+  zeroIfNegligible(value).toLocaleString('en-US', {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });

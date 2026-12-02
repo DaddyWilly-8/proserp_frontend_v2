@@ -43,8 +43,10 @@ import ProductSelect from '../../productAndServices/products/ProductSelect';
 import posServices from '../pos-services';
 import ProductSalesReportPDF from './ProductSalesReportPDF';
 import { useDictionary } from '@/app/[lang]/contexts/DictionaryContext';
+import { zeroIfNegligible } from '@/lib/utils/amounts';
 
 interface ProductSalesReportRow {
+  groups?: Record<string, string | number> | null;
   product_id: number;
   product_name: string;
   unit_symbol?: string | null;
@@ -83,13 +85,16 @@ const EMPTY_TOTALS: ReportTotals = {
   payment_received: 0,
 };
 
+// Values that round to zero (e.g. -0.0000001 from ordered minus dispatched) must not show a minus sign.
+const roundTo2 = (value: number) => Math.round(value * 100) / 100 || 0;
+
 const formatQuantity = (value: number, unitSymbol?: string | null) =>
-  `${value.toLocaleString('en-US', { maximumFractionDigits: 2 })}${
+  `${roundTo2(value).toLocaleString('en-US', { maximumFractionDigits: 2 })}${
     unitSymbol ? ` ${unitSymbol}` : ''
   }`;
 
 const formatAmount = (value: number) =>
-  value.toLocaleString('en-US', {
+  zeroIfNegligible(value).toLocaleString('en-US', {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
@@ -99,6 +104,30 @@ interface ProductSalesReportDialogProps {
   open?: boolean;
   onClose?: () => void;
 }
+
+// Dimensions a product's rows can be split by; the key is what the API expects.
+const GROUP_BY_OPTIONS = [
+  { key: 'price', label: 'Price' },
+  { key: 'counter', label: 'Counter' },
+  { key: 'client', label: 'Client' },
+  { key: 'sales_person', label: 'Sales Person' },
+  { key: 'category', label: 'Category' },
+  { key: 'brand', label: 'Brand' },
+];
+
+// Price gets its own column; any other grouping reads "Product · value · value" in the order chosen.
+const rowLabel = (row: ProductSalesReportRow) => {
+  const others = Object.entries(row.groups || {}).filter(
+    ([key]) => key !== 'price'
+  );
+  return others.length
+    ? `${row.product_name} · ${others.map(([, value]) => String(value)).join(' · ')}`
+    : row.product_name;
+};
+const rowPrice = (row: ProductSalesReportRow) =>
+  row.groups && row.groups.price != null ? Number(row.groups.price) : null;
+const rowKey = (row: ProductSalesReportRow) =>
+  `${row.product_id}-${row.groups ? JSON.stringify(row.groups) : ''}`;
 
 const ProductSalesReportDialog: React.FC<ProductSalesReportDialogProps> = ({
   open: controlledOpen,
@@ -124,6 +153,7 @@ const ProductSalesReportDialog: React.FC<ProductSalesReportDialogProps> = ({
     Stakeholder[]
   >([]);
   const [selectedProducts, setSelectedProducts] = useState<any[]>([]);
+  const [groupBy, setGroupBy] = useState<string[]>([]);
   const [rows, setRows] = useState<ProductSalesReportRow[] | null>(null);
   const [totals, setTotals] = useState<ReportTotals | null>(null);
   const [collectionDistribution, setCollectionDistribution] = useState<
@@ -185,6 +215,7 @@ const ProductSalesReportDialog: React.FC<ProductSalesReportDialogProps> = ({
   const handleGenerate = () => {
     if (!from || !to) return;
     generateReport.mutate({
+      group_by: groupBy.length ? groupBy : undefined,
       from: from.toISOString(),
       to: to.toISOString(),
       counter_ids: selectedCounters.length
@@ -199,6 +230,7 @@ const ProductSalesReportDialog: React.FC<ProductSalesReportDialogProps> = ({
     });
   };
 
+  const showPriceColumn = !!rows?.some((row) => rowPrice(row) !== null);
   const displayTotals = totals || EMPTY_TOTALS;
 
   const handleExportExcel = async (): Promise<void> => {
@@ -336,6 +368,21 @@ const ProductSalesReportDialog: React.FC<ProductSalesReportDialogProps> = ({
               />
             </Grid>
             <Grid size={{ xs: 12 }}>
+              <Autocomplete
+                size='small'
+                multiple
+                disableCloseOnSelect
+                options={GROUP_BY_OPTIONS}
+                value={GROUP_BY_OPTIONS.filter((o) => groupBy.includes(o.key))}
+                isOptionEqualToValue={(option, value) => option.key === value.key}
+                getOptionLabel={(option) => option.label}
+                onChange={(event, newValue) => setGroupBy(newValue.map((o) => o.key))}
+                renderInput={(params) => (
+                  <TextField {...params} label={dictionary.forms.counter.productSalesReport.labels.groupBy} />
+                )}
+              />
+            </Grid>
+            <Grid size={{ xs: 12 }}>
               <Stack
                 direction='row'
                 spacing={1}
@@ -400,12 +447,13 @@ const ProductSalesReportDialog: React.FC<ProductSalesReportDialogProps> = ({
                 <Box sx={{ display: { xs: 'block', sm: 'none' } }}>
                   {rows.map((row) => (
                     <Paper
-                      key={row.product_id}
+                      key={rowKey(row)}
                       variant='outlined'
                       sx={{ p: 1.5, mb: 1 }}
                     >
                       <Typography variant='subtitle2' gutterBottom>
-                        {row.product_name}
+                        {rowLabel(row)}
+                        {rowPrice(row) !== null && ` @ ${formatAmount(rowPrice(row) as number)}`}
                       </Typography>
                       <Grid container rowSpacing={0.5}>
                         <Grid size={6}>
@@ -508,7 +556,7 @@ const ProductSalesReportDialog: React.FC<ProductSalesReportDialogProps> = ({
                       <Grid size={6} textAlign='right'>
                         <Typography variant='body2'>
                           <strong>
-                            {displayTotals.quantity_ordered.toLocaleString('en-US', {
+                            {roundTo2(displayTotals.quantity_ordered).toLocaleString('en-US', {
                               maximumFractionDigits: 2,
                             })}
                           </strong>
@@ -522,7 +570,7 @@ const ProductSalesReportDialog: React.FC<ProductSalesReportDialogProps> = ({
                       <Grid size={6} textAlign='right'>
                         <Typography variant='body2'>
                           <strong>
-                            {displayTotals.quantity_dispatched.toLocaleString(
+                            {roundTo2(displayTotals.quantity_dispatched).toLocaleString(
                               'en-US',
                               { maximumFractionDigits: 2 }
                             )}
@@ -537,7 +585,7 @@ const ProductSalesReportDialog: React.FC<ProductSalesReportDialogProps> = ({
                       <Grid size={6} textAlign='right'>
                         <Typography variant='body2'>
                           <strong>
-                            {(
+                            {roundTo2(
                               displayTotals.quantity_ordered -
                               displayTotals.quantity_dispatched
                             ).toLocaleString('en-US', {
@@ -606,6 +654,9 @@ const ProductSalesReportDialog: React.FC<ProductSalesReportDialogProps> = ({
                       <TableHead>
                         <TableRow>
                           <TableCell>{dictionary.forms.counter.productSalesReport.labels.product}</TableCell>
+                          {showPriceColumn && (
+                            <TableCell align='right'>{dictionary.forms.counter.productSalesReport.labels.price}</TableCell>
+                          )}
                           <TableCell align='right'>{dictionary.forms.counter.productSalesReport.labels.qtyOrdered}</TableCell>
                           <TableCell align='right'>{dictionary.forms.counter.productSalesReport.labels.qtyDispatched}</TableCell>
                           <TableCell align='right'>{dictionary.forms.counter.productSalesReport.labels.qtyUndispatched}</TableCell>
@@ -617,8 +668,13 @@ const ProductSalesReportDialog: React.FC<ProductSalesReportDialogProps> = ({
                       </TableHead>
                       <TableBody>
                         {rows.map((row) => (
-                          <TableRow key={row.product_id}>
-                            <TableCell>{row.product_name}</TableCell>
+                          <TableRow key={rowKey(row)}>
+                            <TableCell>{rowLabel(row)}</TableCell>
+                            {showPriceColumn && (
+                              <TableCell align='right'>
+                                {rowPrice(row) !== null ? formatAmount(rowPrice(row) as number) : ''}
+                              </TableCell>
+                            )}
                             <TableCell align='right'>
                               {formatQuantity(
                                 row.quantity_ordered,
@@ -659,9 +715,10 @@ const ProductSalesReportDialog: React.FC<ProductSalesReportDialogProps> = ({
                           <TableCell>
                             <strong>{dictionary.forms.counter.productSalesReport.labels.total}</strong>
                           </TableCell>
+                          {showPriceColumn && <TableCell />}
                           <TableCell align='right'>
                             <strong>
-                              {displayTotals.quantity_ordered.toLocaleString(
+                              {roundTo2(displayTotals.quantity_ordered).toLocaleString(
                                 'en-US',
                                 { maximumFractionDigits: 2 }
                               )}
@@ -669,7 +726,7 @@ const ProductSalesReportDialog: React.FC<ProductSalesReportDialogProps> = ({
                           </TableCell>
                           <TableCell align='right'>
                             <strong>
-                              {displayTotals.quantity_dispatched.toLocaleString(
+                              {roundTo2(displayTotals.quantity_dispatched).toLocaleString(
                                 'en-US',
                                 { maximumFractionDigits: 2 }
                               )}
@@ -677,7 +734,7 @@ const ProductSalesReportDialog: React.FC<ProductSalesReportDialogProps> = ({
                           </TableCell>
                           <TableCell align='right'>
                             <strong>
-                              {(
+                              {roundTo2(
                                 displayTotals.quantity_ordered -
                                 displayTotals.quantity_dispatched
                               ).toLocaleString('en-US', {

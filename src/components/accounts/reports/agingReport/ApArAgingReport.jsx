@@ -33,6 +33,7 @@ import CostCenterSelector from '../../../masters/costCenters/CostCenterSelector'
 import PDFContent from '../../../pdf/PDFContent';
 import financialReportsServices from '../financial-reports-services';
 import ApArAgingOnScreen from './ApArAgingOnScreen';
+import { pruneZeroAgingRows } from './pruneZeroAgingRows';
 import ApArAgingPDF from './ApArAgingPDF';
 import { useDictionary } from '@/app/[lang]/contexts/DictionaryContext';
 
@@ -87,7 +88,7 @@ function ApArAgingReport({ setOpenDialog }) {
         cost_center_ids: costCenterIds,
         only_stakeholder_linked: onlyStakeholderLinked,
       });
-      setReportData(report);
+      setReportData(pruneZeroAgingRows(report));
     } finally {
       setIsFetching(false);
     }

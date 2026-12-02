@@ -18,6 +18,7 @@ import {
 import React, { useState } from 'react';
 import LedgerStatementDialogContent from '../../ledgers/list/ledgerStatement/LedgerStatementDialogContent';
 import { useDictionary } from '@/app/[lang]/contexts/DictionaryContext';
+import { zeroIfNegligible } from '@/lib/utils/amounts';
 
 const getBucketColumns = (currentLabel) => [
   { key: 'current', label: currentLabel },
@@ -28,7 +29,7 @@ const getBucketColumns = (currentLabel) => [
 ];
 
 const formatMoney = (value) =>
-  (value || 0).toLocaleString('en-US', {
+  zeroIfNegligible(value).toLocaleString('en-US', {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });

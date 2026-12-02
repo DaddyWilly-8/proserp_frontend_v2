@@ -283,6 +283,7 @@
     "salesAndCashSummaryCard": "Muhtasari wa Mauzo na Fedha",
     "salesPerformanceCard": "Utendaji wa Mauzo",
     "productSalesReportCard": "Ripoti ya Mauzo ya Bidhaa",
-    "topProductsCard": "Bidhaa Bora"
+    "topProductsCard": "Bidhaa Bora",
+    "debtorsDailyBalancesCard": "Salio za Wadaiwa kwa Siku"
   }
 }

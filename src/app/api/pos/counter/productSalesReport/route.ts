@@ -8,7 +8,8 @@ export async function GET(req: NextRequest) {
   if (response) return response;
 
   const url = new URL(`${API_BASE}/pos/product-sales-report`);
-  req.nextUrl.searchParams.forEach((value, key) => url.searchParams.set(key, value));
+  // append, not set: array params (counter_ids[], group_by[]) repeat the same key
+  req.nextUrl.searchParams.forEach((value, key) => url.searchParams.append(key, value));
 
   const res = await fetch(url.toString(), {
     headers,

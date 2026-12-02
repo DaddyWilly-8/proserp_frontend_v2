@@ -102,6 +102,8 @@
         "countersAll": "Kaunta (zote ikiwa tupu)",
         "clientsAll": "Wateja (wote ikiwa tupu)",
         "productsAll": "Bidhaa (zote ikiwa tupu)",
+        "groupBy": "Panga kwa (si lazima)",
+        "price": "Bei",
         "generate": "Tengeneza",
         "close": "Funga",
         "product": "Bidhaa",

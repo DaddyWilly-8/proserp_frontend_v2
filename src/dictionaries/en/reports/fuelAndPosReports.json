@@ -283,6 +283,7 @@
     "salesAndCashSummaryCard": "Sales & Cash Summary",
     "salesPerformanceCard": "Sales Performance",
     "productSalesReportCard": "Product Sales Report",
-    "topProductsCard": "Top Products"
+    "topProductsCard": "Top Products",
+    "debtorsDailyBalancesCard": "Debtors Daily Balances"
   }
 }

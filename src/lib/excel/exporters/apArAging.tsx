@@ -1,6 +1,7 @@
 import { readableDate } from '@/app/helpers/input-sanitization-helpers';
 import { applyCellStyle, CELL_STYLES } from '../styles';
 import { createWorkbook } from '../workBook';
+import { zeroIfNegligible } from '@/lib/utils/amounts';
 
 const BUCKET_COLUMNS = [
   { key: 'current', label: 'Current (0-30)' },
@@ -92,12 +93,12 @@ export async function exportApArAgingToExcel(exportedData: any) {
 
       BUCKET_COLUMNS.forEach((col, i) => {
         const cell = ws.getCell(`${String.fromCharCode(67 + i)}${r}`);
-        cell.value = node.buckets?.[col.key] || 0;
+        cell.value = zeroIfNegligible(node.buckets?.[col.key]);
         cell.numFmt = '#,##0.00';
         if (isGroup) cell.font = { bold: true };
       });
       const totalCell = ws.getCell(`H${r}`);
-      totalCell.value = node.total || 0;
+      totalCell.value = zeroIfNegligible(node.total);
       totalCell.numFmt = '#,##0.00';
       if (isGroup) totalCell.font = { bold: true };
 
@@ -127,11 +128,11 @@ export async function exportApArAgingToExcel(exportedData: any) {
     ws.getCell(`A${totalRow}`).value = 'Total';
     BUCKET_COLUMNS.forEach((col, i) => {
       const cell = ws.getCell(`${String.fromCharCode(67 + i)}${totalRow}`);
-      cell.value = reportData.totals?.[col.key] || 0;
+      cell.value = zeroIfNegligible(reportData.totals?.[col.key]);
       cell.numFmt = '#,##0.00';
     });
     const grandTotalCell = ws.getCell(`H${totalRow}`);
-    grandTotalCell.value = reportData.grand_total || 0;
+    grandTotalCell.value = zeroIfNegligible(reportData.grand_total);
     grandTotalCell.numFmt = '#,##0.00';
 
     for (let c = 65; c <= 72; c++) {

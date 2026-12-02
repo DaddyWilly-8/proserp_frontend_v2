@@ -1,6 +1,7 @@
 import { readableDate } from '@/app/helpers/input-sanitization-helpers';
 import { applyCellStyle, CELL_STYLES } from '../styles';
 import { createWorkbook } from '../workBook';
+import { zeroIfNegligible } from '@/lib/utils/amounts';
 
 export async function exportProductSalesReportExcel(exportedData: any) {
   try {
@@ -15,11 +16,19 @@ export async function exportProductSalesReportExcel(exportedData: any) {
       printedBy,
     } = exportedData;
 
+    const showPrice = (rows || []).some((r: any) => r.groups && r.groups.price != null);
+    // Price gets its own column right after Product, only when rows are grouped by price
+    const withPrice = (cells: any[]) =>
+      showPrice ? [cells[0], ...[cells[0] === 'Product' ? 'Price' : ''], ...cells.slice(1)] : cells;
+    // Values that round to zero must not display as -0.00
+    const r2 = (n: any) => (typeof n === 'number' ? Math.round(n * 100) / 100 || 0 : n);
+    const amt = (n: any) => (typeof n === 'number' ? zeroIfNegligible(n) : n);
     const wb = createWorkbook();
     const ws = wb.addWorksheet('Product Sales Report');
 
     ws.columns = [
       { width: 30 }, // Product
+      ...(showPrice ? [{ width: 16 }] : []), // Price
       { width: 18 }, // Qty Ordered
       { width: 18 }, // Qty Dispatched
       { width: 18 }, // Qty Undispatched
@@ -51,7 +60,7 @@ export async function exportProductSalesReportExcel(exportedData: any) {
 
     ws.addRow([]);
 
-    const headerRow = ws.addRow([
+    const headerRow = ws.addRow(withPrice([
       'Product',
       'Qty Ordered',
       'Qty Dispatched',
@@ -60,7 +69,7 @@ export async function exportProductSalesReportExcel(exportedData: any) {
       'Amount Dispatched',
       'Amount Undispatched',
       'Payment Received',
-    ]);
+    ]));
     headerRow.eachCell((cell, colNumber) => {
       applyCellStyle(
         cell,
@@ -72,16 +81,24 @@ export async function exportProductSalesReportExcel(exportedData: any) {
     });
 
     (rows || []).forEach((row: any) => {
-      const dataRow = ws.addRow([
-        row.product_name,
+      const dataRow = ws.addRow(withPrice([
+        (() => {
+          const others = Object.entries(row.groups || {}).filter(([k]) => k !== 'price');
+          return others.length
+            ? `${row.product_name} · ${others.map(([, v]) => String(v)).join(' · ')}`
+            : row.product_name;
+        })(),
         row.quantity_ordered,
         row.quantity_dispatched,
         row.quantity_ordered - row.quantity_dispatched,
-        row.amount_ordered,
-        row.amount_dispatched,
-        row.amount_ordered - row.amount_dispatched,
-        row.payment_received,
-      ]);
+        amt(row.amount_ordered),
+        amt(row.amount_dispatched),
+        amt(row.amount_ordered - row.amount_dispatched),
+        amt(row.payment_received),
+      ].map(r2)));
+      if (showPrice) {
+        dataRow.getCell(2).value = row.groups?.price != null ? Number(row.groups.price) : '';
+      }
       dataRow.eachCell((cell, colNumber) => {
         applyCellStyle(
           cell,
@@ -93,16 +110,16 @@ export async function exportProductSalesReportExcel(exportedData: any) {
       });
     });
 
-    const totalRow = ws.addRow([
+    const totalRow = ws.addRow(withPrice([
       'Total',
       totals.quantity_ordered,
       totals.quantity_dispatched,
       totals.quantity_ordered - totals.quantity_dispatched,
-      totals.amount_ordered,
-      totals.amount_dispatched,
-      totals.amount_ordered - totals.amount_dispatched,
-      totals.payment_received,
-    ]);
+      amt(totals.amount_ordered),
+      amt(totals.amount_dispatched),
+      amt(totals.amount_ordered - totals.amount_dispatched),
+      amt(totals.payment_received),
+    ].map(r2)));
     totalRow.eachCell((cell, colNumber) => {
       applyCellStyle(
         cell,
@@ -124,7 +141,7 @@ export async function exportProductSalesReportExcel(exportedData: any) {
       });
 
       (collectionDistribution || []).forEach((cd: any) => {
-        const cdRow = ws.addRow([cd.name, cd.amount]);
+        const cdRow = ws.addRow([cd.name, zeroIfNegligible(cd.amount)]);
         cdRow.eachCell((cell, colNumber) => {
           applyCellStyle(
             cell,
@@ -138,9 +155,11 @@ export async function exportProductSalesReportExcel(exportedData: any) {
 
       const cdTotalRow = ws.addRow([
         'Total',
-        (collectionDistribution || []).reduce(
-          (sum: number, cd: any) => sum + (cd.amount || 0),
-          0
+        zeroIfNegligible(
+          (collectionDistribution || []).reduce(
+            (sum: number, cd: any) => sum + (cd.amount || 0),
+            0
+          )
         ),
       ]);
       cdTotalRow.eachCell((cell, colNumber) => {

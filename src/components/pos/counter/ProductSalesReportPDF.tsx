@@ -5,8 +5,10 @@ import { Organization } from '@/types/auth-types';
 import { Document, Page, Text, View } from '@react-pdf/renderer';
 import dayjs from 'dayjs';
 import React from 'react';
+import { zeroIfNegligible } from '@/lib/utils/amounts';
 
 interface ProductSalesReportRow {
+  groups?: Record<string, string | number> | null;
   product_id: number;
   product_name: string;
   unit_symbol?: string | null;
@@ -42,16 +44,28 @@ interface ProductSalesReportPDFProps {
   printedBy?: string;
 }
 
+// Values that round to zero (e.g. -0.0000001 from ordered minus dispatched) must not show a minus sign.
+const roundTo2 = (value: number) => Math.round(value * 100) / 100 || 0;
+
 const formatQuantity = (value: number, unitSymbol?: string | null) =>
-  `${value.toLocaleString('en-US', { maximumFractionDigits: 2 })}${
+  `${roundTo2(value).toLocaleString('en-US', { maximumFractionDigits: 2 })}${
     unitSymbol ? ` ${unitSymbol}` : ''
   }`;
 
 const formatAmount = (value: number) =>
-  value.toLocaleString('en-US', {
+  zeroIfNegligible(value).toLocaleString('en-US', {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
+
+const rowLabel = (row: ProductSalesReportRow) => {
+  const others = Object.entries(row.groups || {}).filter(([key]) => key !== 'price');
+  return others.length
+    ? `${row.product_name} · ${others.map(([, value]) => String(value)).join(' · ')}`
+    : row.product_name;
+};
+const rowPrice = (row: ProductSalesReportRow) =>
+  row.groups && row.groups.price != null ? Number(row.groups.price) : null;
 
 function ProductSalesReportPDF({
   organization,
@@ -65,6 +79,8 @@ function ProductSalesReportPDF({
 }: ProductSalesReportPDFProps) {
   const mainColor = organization.settings?.main_color || '#2113AD';
   const contrastText = organization.settings?.contrast_text || '#FFFFFF';
+
+  const showPrice = rows.some((row) => rowPrice(row) !== null);
 
   return (
     <Document
@@ -95,6 +111,11 @@ function ProductSalesReportPDF({
             <Text style={{ ...pdfStyles.tableHeader, backgroundColor: mainColor, color: contrastText, flex: 2.5 }}>
               Product
             </Text>
+            {showPrice && (
+              <Text style={{ ...pdfStyles.tableHeader, backgroundColor: mainColor, color: contrastText, flex: 1.2, textAlign: 'right' }}>
+                Price
+              </Text>
+            )}
             <Text style={{ ...pdfStyles.tableHeader, backgroundColor: mainColor, color: contrastText, flex: 1.4, textAlign: 'right' }}>
               Qty Ordered
             </Text>
@@ -120,13 +141,18 @@ function ProductSalesReportPDF({
 
           {rows.map((row, index) => (
             <View
-              key={row.product_id}
+              key={`${row.product_id}-${row.groups ? JSON.stringify(row.groups) : ''}`}
               style={{
                 ...pdfStyles.tableRow,
                 backgroundColor: index % 2 === 0 ? '#FFFFFF' : '#f0f0f0',
               }}
             >
-              <Text style={{ ...pdfStyles.tableCell, flex: 2.5 }}>{row.product_name}</Text>
+              <Text style={{ ...pdfStyles.tableCell, flex: 2.5 }}>{rowLabel(row)}</Text>
+              {showPrice && (
+                <Text style={{ ...pdfStyles.tableCell, flex: 1.2, textAlign: 'right' }}>
+                  {rowPrice(row) !== null ? formatAmount(rowPrice(row) as number) : ''}
+                </Text>
+              )}
               <Text style={{ ...pdfStyles.tableCell, flex: 1.4, textAlign: 'right' }}>
                 {formatQuantity(row.quantity_ordered, row.unit_symbol)}
               </Text>
@@ -156,14 +182,15 @@ function ProductSalesReportPDF({
 
           <View style={{ ...pdfStyles.tableRow, backgroundColor: '#d5d5d5' }}>
             <Text style={{ ...pdfStyles.tableHeader, flex: 2.5 }}>Total</Text>
+            {showPrice && <Text style={{ ...pdfStyles.tableHeader, flex: 1.2 }}> </Text>}
             <Text style={{ ...pdfStyles.tableHeader, flex: 1.4, textAlign: 'right' }}>
-              {totals.quantity_ordered.toLocaleString('en-US', { maximumFractionDigits: 2 })}
+              {roundTo2(totals.quantity_ordered).toLocaleString('en-US', { maximumFractionDigits: 2 })}
             </Text>
             <Text style={{ ...pdfStyles.tableHeader, flex: 1.4, textAlign: 'right' }}>
-              {totals.quantity_dispatched.toLocaleString('en-US', { maximumFractionDigits: 2 })}
+              {roundTo2(totals.quantity_dispatched).toLocaleString('en-US', { maximumFractionDigits: 2 })}
             </Text>
             <Text style={{ ...pdfStyles.tableHeader, flex: 1.4, textAlign: 'right' }}>
-              {(totals.quantity_ordered - totals.quantity_dispatched).toLocaleString('en-US', { maximumFractionDigits: 2 })}
+              {roundTo2(totals.quantity_ordered - totals.quantity_dispatched).toLocaleString('en-US', { maximumFractionDigits: 2 })}
             </Text>
             <Text style={{ ...pdfStyles.tableHeader, flex: 1.6, textAlign: 'right' }}>
               {formatAmount(totals.amount_ordered)}

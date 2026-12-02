@@ -105,6 +105,20 @@ posServices.exportProductSalesReportExcel = async (exportedData) => {
     return res.data;
 };
 
+posServices.debtorsDailyBalances = async (params) => {
+    const { data } = await axios.get(`/api/pos/debtorsDailyBalances`, {
+        params
+    });
+    return data;
+};
+
+posServices.exportDebtorsDailyBalancesExcel = async (exportedData) => {
+    const res = await axios.post(`/api/exports/excel/debtorsDailyBalances`, exportedData, {
+        responseType: 'blob',
+    });
+    return res.data;
+};
+
 posServices.salesPerformance = async (params) => {
     const { data } = await axios.get(`/api/pos/counter/salesPerformance`, {
         params

@@ -102,6 +102,8 @@
         "countersAll": "Counters (all if empty)",
         "clientsAll": "Clients (all if empty)",
         "productsAll": "Products (all if empty)",
+        "groupBy": "Group by (optional)",
+        "price": "Price",
         "generate": "Generate",
         "close": "Close",
         "product": "Product",

@@ -5,7 +5,7 @@ import JumboCardQuick from '@jumbo/components/JumboCardQuick/JumboCardQuick';
 import { Dialog, Grid, Typography, useMediaQuery } from '@mui/material';
 import React, { useState, ReactNode } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { AssessmentOutlined, EmojiEventsOutlined, LeaderboardOutlined, ListAltOutlined, SummarizeOutlined } from '@mui/icons-material';
+import { AssessmentOutlined, AccountBalanceWalletOutlined, EmojiEventsOutlined, LeaderboardOutlined, ListAltOutlined, SummarizeOutlined } from '@mui/icons-material';
 import SalesManifest from './salesManifest/SalesManifest';
 import SalesPerformance from './salesPerformance/SalesPerformance';
 import StakeholderSelectProvider from '../../masters/stakeholders/StakeholderSelectProvider';
@@ -23,6 +23,7 @@ import UnauthorizedAccess from '@/shared/Information/UnauthorizedAccess';
 import CurrencySelectProvider from '../../masters/Currencies/CurrencySelectProvider';
 import ProductSalesReportDialog from '../counter/ProductSalesReportDialog';
 import TopProductsReport from './topProducts/TopProductsReport';
+import DebtorsDailyBalances from './debtorsDailyBalances/DebtorsDailyBalances';
 import PageLoadingSkeleton from '@/shared/ProgressIndicators/PageLoadingSkeleton';
 
 function SalesReports() {
@@ -34,6 +35,7 @@ function SalesReports() {
     const [openSalesPerformance, setOpenSalesPerformance] = useState<boolean>(false);
     const [openProductSalesReport, setOpenProductSalesReport] = useState<boolean>(false);
     const [openTopProducts, setOpenTopProducts] = useState<boolean>(false);
+    const [openDebtorsDailyBalances, setOpenDebtorsDailyBalances] = useState<boolean>(false);
     const [report, setReport] = useState<ReactNode>(null);
     const { checkOrganizationPermission, organizationHasSubscribed } = useJumboAuth();
     
@@ -94,6 +96,10 @@ function SalesReports() {
                         <ProductSalesReportDialog
                             open={openProductSalesReport}
                             onClose={() => setOpenProductSalesReport(false)}
+                        />
+                        <DebtorsDailyBalances
+                            open={openDebtorsDailyBalances}
+                            onClose={() => setOpenDebtorsDailyBalances(false)}
                         />
                     </CurrencySelectProvider>
                     <TopProductsReport open={openTopProducts} onClose={() => setOpenTopProducts(false)} />
@@ -216,6 +222,23 @@ function SalesReports() {
                             >
                                 <EmojiEventsOutlined sx={{ fontSize: '40px' }} />
                                 <Typography>{dictionary.reports.posReports.topProductsCard}</Typography>
+                            </Grid>
+
+                            {/* Debtors Daily Balances Card */}
+                            <Grid
+                                sx={{
+                                    cursor: 'pointer',
+                                    '&:hover': {
+                                        bgcolor: 'action.hover',
+                                    }
+                                }}
+                                size={{xs: 6, md: 3, lg: 2}}
+                                p={1}
+                                textAlign={'center'}
+                                onClick={() => setOpenDebtorsDailyBalances(true)}
+                            >
+                                <AccountBalanceWalletOutlined sx={{ fontSize: '40px' }} />
+                                <Typography>{dictionary.reports.posReports.debtorsDailyBalancesCard}</Typography>
                             </Grid>
                         </Grid>
                     </JumboCardQuick>
