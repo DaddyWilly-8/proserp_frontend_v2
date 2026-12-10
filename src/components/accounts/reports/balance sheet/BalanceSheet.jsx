@@ -167,7 +167,6 @@ function BalanceSheet({ as_at, setOpenBalanceSheettDialog }) {
   const [reportData, setReportData] = useState(null);
   const [isDownloadingTemplate, setIsDownloadingTemplate] =
     React.useState(false);
-  const [uploadFieldsKey, setUploadFieldsKey] = useState(0);
   const [showOnScreen, setShowOnScreen] = useState(true);
   const [netOnly, setNetOnly] = useState(true);
   const [closingOnly, setClosingOnly] = useState(true);
@@ -210,7 +209,6 @@ function BalanceSheet({ as_at, setOpenBalanceSheettDialog }) {
   const downloadExcelTemplate = async () => {
     try {
       setIsDownloadingTemplate(true);
-      setUploadFieldsKey((prevKey) => prevKey + 1);
 
       const responseData = await financialReportsServices.balanceSheet({
         from: watch('from'),
@@ -284,7 +282,6 @@ function BalanceSheet({ as_at, setOpenBalanceSheettDialog }) {
         </Grid>
         <Span className={css.hiddenOnPrint}>
           <form
-            key={uploadFieldsKey}
             autoComplete='off'
             onSubmit={handleSubmit(retrieveReport)}
           >

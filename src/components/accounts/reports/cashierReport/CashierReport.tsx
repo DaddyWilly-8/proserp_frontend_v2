@@ -644,6 +644,7 @@ const CashierReport: React.FC<CashierReportProps> = ({
                 <LedgerSelect
                   label={dictionary.reports.accountsReports.cashierReport.ledgers}
                   multiple={true}
+                  disableCloseOnSelect
                   frontError={errors?.ledger_ids}
                   allowedGroups={['Cash and cash equivalents']}
                   onChange={(newValue: any) => {

@@ -52,6 +52,8 @@ interface LedgerSelectProps {
   value?: Ledger | Ledger[] | null;
   addedLedger?: Ledger | null;
   multiple?: boolean;
+  /** Keeps the list open while ticking several ledgers; it closes on a click elsewhere or Escape. */
+  disableCloseOnSelect?: boolean;
   startAdornment?: React.ReactNode;
   showCurrency?: boolean;
   disabled?: boolean;
@@ -71,6 +73,7 @@ function LedgerSelect(props: LedgerSelectProps) {
     value = null,
     addedLedger = null,
     multiple = false,
+    disableCloseOnSelect = false,
     startAdornment,
     showCurrency = true,
     disabled = false,
@@ -311,6 +314,7 @@ function LedgerSelect(props: LedgerSelectProps) {
       inputValue={inputValue}
       onInputChange={(_, newInputValue) => setInputValue(newInputValue)}
       multiple={multiple}
+      disableCloseOnSelect={disableCloseOnSelect}
       isOptionEqualToValue={isOptionEqualToValue}
       loading={!isLoaded}
       loadingText={dictionary.forms.ledgers.select.loading}

@@ -989,7 +989,6 @@ const SalesManifest: React.FC<SalesManifestProps> = ({
   const [withCashDistribution, setWithCashDistribution] = useState(false);
   const [isDownloadingTemplate, setIsDownloadingTemplate] =
     React.useState(false);
-  const [uploadFieldsKey, setUploadFieldsKey] = useState(0);
 
   const { theme } = useJumboTheme();
   const belowLargeScreen = useMediaQuery(theme.breakpoints.down('lg'));
@@ -1023,7 +1022,6 @@ const SalesManifest: React.FC<SalesManifestProps> = ({
   const downloadExcelTemplate = async () => {
     try {
       setIsDownloadingTemplate(true);
-      setUploadFieldsKey((prevKey) => prevKey + 1);
 
       // Get all current filter parameters
       const filters = {
@@ -1115,7 +1113,6 @@ const SalesManifest: React.FC<SalesManifestProps> = ({
         <span className={css.hiddenOnPrint}>
           <form
             autoComplete='off'
-            key={uploadFieldsKey}
             onSubmit={handleSubmit(retrieveReport)}
           >
             <Grid container spacing={1} alignItems={'center'}>

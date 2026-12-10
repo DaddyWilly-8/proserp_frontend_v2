@@ -38,7 +38,7 @@ function DippingReport({ closeDialog }) {
   const dictionary = useDictionary();
   const t = dictionary.reports.fuelStationReports.dipping;
   const { authUser } = useJumboAuth();
-  const { data: stations, isFetching: isFetchingStation } = useQuery({
+  const { data: stations, isLoading: isFetchingStation } = useQuery({
     queryKey: ['userStations', { userId: authUser?.user?.id }],
     queryFn: fuelStationServices.getUserStations,
   });

@@ -204,7 +204,6 @@ function DebtorCreditorReport({ setOpenDebtorsCreditorsDialog }) {
   const [includeZeroBalances, setIncludeZeroBalances] = useState(false);
   const [netOnly, setNetOnly] = useState(true);
   const [closingOnly, setClosingOnly] = useState(true);
-  const [uploadFieldsKey, setUploadFieldsKey] = useState(0);
 
   const [isExporting, setIsExporting] = useState(false);
 
@@ -223,7 +222,7 @@ function DebtorCreditorReport({ setOpenDebtorsCreditorsDialog }) {
       .typeError(dictionary.reports.accountsReports.common.toDateRequired),
   });
 
-  const { setValue, handleSubmit, reset } = useForm({
+  const { setValue, handleSubmit } = useForm({
     resolver: yupResolver(validationSchema),
     defaultValues: {
       from: dayjs().startOf('year').toISOString(),
@@ -252,7 +251,6 @@ function DebtorCreditorReport({ setOpenDebtorsCreditorsDialog }) {
 
     setReportData(report);
     setisFetching(false);
-    reset();
   };
 
   const exportedData = {
@@ -323,7 +321,6 @@ function DebtorCreditorReport({ setOpenDebtorsCreditorsDialog }) {
               container
               columnSpacing={1}
               rowSpacing={1}
-              key={uploadFieldsKey}
               alignItems='center'
               justifyContent='center'
               sx={{ mt: 1 }}

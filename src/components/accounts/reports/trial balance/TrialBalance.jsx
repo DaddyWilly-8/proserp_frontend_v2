@@ -259,7 +259,6 @@ function TrialBalance({ setOpenTrialBalanceDialog }) {
   const [groupedReportData, setGroupedReportData] = useState(null);
   const [isDownloadingTemplate, setIsDownloadingTemplate] =
     React.useState(false);
-  const [uploadFieldsKey, setUploadFieldsKey] = useState(0);
   const [showOnScreen, setShowOnScreen] = useState(true);
   const [viewMode, setViewMode] = useState('flat');
   const [netOnly, setNetOnly] = useState(true);
@@ -272,7 +271,6 @@ function TrialBalance({ setOpenTrialBalanceDialog }) {
   const downloadExcelTemplate = async () => {
     try {
       setIsDownloadingTemplate(true);
-      setUploadFieldsKey((prevKey) => prevKey + 1);
 
       // Get all current filter parameters
       const filters = {
@@ -345,7 +343,6 @@ function TrialBalance({ setOpenTrialBalanceDialog }) {
         <Span className={css.hiddenOnPrint}>
           <form
             autoComplete='off'
-            key={uploadFieldsKey}
             onSubmit={handleSubmit(retrieveReport)}
           >
             <Grid

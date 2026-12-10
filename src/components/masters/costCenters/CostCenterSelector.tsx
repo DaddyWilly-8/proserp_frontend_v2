@@ -180,6 +180,8 @@ function CostCenterSelector(props: CostCenterSelectorProps) {
       <Autocomplete
         multiple={multiple}
         options={finalCostCenters}
+        // Picking several: the list stays open until a click elsewhere or Escape
+        disableCloseOnSelect={multiple}
         groupBy={(option: CostCenter) => groupLabel(option.type)}
         disabled={disabled}
         readOnly={readOnly}
