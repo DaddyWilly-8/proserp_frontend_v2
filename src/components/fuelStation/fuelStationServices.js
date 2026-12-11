@@ -34,8 +34,7 @@ fuelStationServices.tankStockReport = async (params) => {
 
 fuelStationServices.tankAdjustmentsReport = async (params) => {
     const { data } = await axios.get(`/api/fuelStations/dippings/tankAdjustmentsReport`, {
-        params,
-        paramsSerializer: { indexes: null }
+        params
     })
     return data;
 }
