@@ -12,6 +12,7 @@ import {
   faTableCells,
   faChartColumn,
   faClockRotateLeft,
+  faSliders,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import JumboCardQuick from '@jumbo/components/JumboCardQuick/JumboCardQuick';
@@ -28,6 +29,7 @@ import React, { ReactNode, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import DippingReport from './dippingReport/DippingReport';
 import TankStockReport from './tankStockReport/TankStockReport';
+import TankAdjustmentsReport from './tankAdjustmentsReport/TankAdjustmentsReport';
 import FuelVouchersReport from './FuelVouchersReport/FuelVouchersReport';
 import ShiftsSummaryReport from './shiftsSummaryReport/ShiftsSummaryReport';
 
@@ -73,6 +75,8 @@ const FuelStationReports: React.FC = () => {
       openReport(DippingReport);
     } else if (reportParam === 'tank-stock-report') {
       if (hasStockOrFuelReportsAccess) openReport(TankStockReport);
+    } else if (reportParam === 'tank-adjustments-report') {
+      if (hasStockOrFuelReportsAccess) openReport(TankAdjustmentsReport);
     } else if (reportParam === 'fv-report') {
       openReport(FuelVouchersReport);
     } else if (reportParam === 'shifts-summary-report') {
@@ -148,6 +152,26 @@ const FuelStationReports: React.FC = () => {
                 style={{ fontSize: '48px' }}
               />
               <Typography mt={1}>{dictionary.reports.fuelStationReports.tankStockReport}</Typography>
+            </Grid>
+            )}
+
+            {/* Tank Adjustments Report */}
+            {hasStockOrFuelReportsAccess && (
+            <Grid
+              sx={{
+                cursor: 'pointer',
+                '&:hover': { bgcolor: 'action.hover' },
+              }}
+              size={{ xs: 6, md: 3, lg: 2 }}
+              p={2}
+              onClick={() => openReport(TankAdjustmentsReport)}
+            >
+              <FontAwesomeIcon
+                size='lg'
+                icon={faSliders}
+                style={{ fontSize: '48px' }}
+              />
+              <Typography mt={1}>{dictionary.reports.fuelStationReports.tankAdjustmentsReport}</Typography>
             </Grid>
             )}
 

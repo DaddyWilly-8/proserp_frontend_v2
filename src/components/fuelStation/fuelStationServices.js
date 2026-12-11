@@ -32,6 +32,21 @@ fuelStationServices.tankStockReport = async (params) => {
     return data;
 }
 
+fuelStationServices.tankAdjustmentsReport = async (params) => {
+    const { data } = await axios.get(`/api/fuelStations/dippings/tankAdjustmentsReport`, {
+        params,
+        paramsSerializer: { indexes: null }
+    })
+    return data;
+}
+
+fuelStationServices.exportTankAdjustmentsReportToExcel = async (exportedData) => {
+    const res = await axios.post(`/api/exports/excel/tankAdjustmentsReport/`, exportedData, {
+        responseType: 'blob',
+    });
+    return res.data;
+}
+
 fuelStationServices.uninvoicedFuelVouchers = async (params) => {
     const { data } = await axios.get(`/api/fuelStations/fuelVoucherInvoices/uninvoicedVouchers`, { params });
     return data;
