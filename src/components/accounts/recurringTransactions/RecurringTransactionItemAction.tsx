@@ -106,7 +106,7 @@ const RecurringTransactionItemAction: React.FC<RecurringTransactionItemActionPro
       <Dialog open={openView} onClose={() => setOpenView(false)} scroll="paper" fullWidth fullScreen={belowLargeScreen} maxWidth="md">
         {openView && <RecurringTransactionViewDialogContent scheduleId={schedule.id} onClose={() => setOpenView(false)} />}
       </Dialog>
-      <Dialog open={openEdit} onClose={() => setOpenEdit(false)} scroll="paper" fullWidth fullScreen={belowLargeScreen} maxWidth="sm">
+      <Dialog open={openEdit} onClose={() => setOpenEdit(false)} scroll="paper" fullWidth fullScreen={belowLargeScreen} maxWidth="md">
         {openEdit && <RecurringTransactionEditDialogContent scheduleId={schedule.id} onClose={() => setOpenEdit(false)} />}
       </Dialog>
       <JumboDdMenu

@@ -112,6 +112,29 @@
       "scheduleMode": {
         "toggle": "Repeat on a schedule instead of posting once",
         "info": "Nothing is posted now. The lines you enter are saved as a schedule and posted on the dates below. The date at the top of the form is not used; the schedule starts on its first date."
+      },
+      "lines": {
+        "title": "Lines",
+        "narration": "Narration",
+        "line": "Line {n}",
+        "addLine": "Add line",
+        "removeLine": "Remove line",
+        "paidFrom": "Paid from",
+        "receivedInto": "Received into",
+        "transferredFrom": "Transferred from",
+        "payTo": "Pay to (debit)",
+        "receiveFrom": "Received from (credit)",
+        "transferTo": "Transfer to (debit)",
+        "debit": "Debit ledger",
+        "credit": "Credit ledger",
+        "amount": "Amount",
+        "description": "Description",
+        "total": "Total",
+        "required": "Required",
+        "amountRequired": "Enter an amount above zero",
+        "sameLedger": "Debit and credit cannot be the same ledger",
+        "lockedTotal": "This schedule spreads a total over periods and has already posted, so its lines cannot change.",
+        "appliesLater": "Changes apply to future postings only. Postings already made are not changed; correct those from their own vouchers."
       }
     },
     "view": {

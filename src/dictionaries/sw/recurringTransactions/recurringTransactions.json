@@ -112,6 +112,29 @@
       "scheduleMode": {
         "toggle": "Rudia kwa ratiba badala ya kupost mara moja",
         "info": "Hakuna kitakachopostiwa sasa. Mistari unayoingiza inahifadhiwa kama ratiba na kupostiwa kwenye tarehe zilizo hapa chini. Tarehe ya juu ya fomu haitumiki; ratiba inaanza tarehe yake ya kwanza."
+      },
+      "lines": {
+        "title": "Mistari",
+        "narration": "Maelezo",
+        "line": "Mstari {n}",
+        "addLine": "Ongeza mstari",
+        "removeLine": "Ondoa mstari",
+        "paidFrom": "Imelipwa kutoka",
+        "receivedInto": "Imepokelewa kwenye",
+        "transferredFrom": "Imehamishwa kutoka",
+        "payTo": "Lipa kwa (debiti)",
+        "receiveFrom": "Imepokelewa kutoka (kredi)",
+        "transferTo": "Hamisha kwenda (debiti)",
+        "debit": "Leja ya debiti",
+        "credit": "Leja ya kredi",
+        "amount": "Kiasi",
+        "description": "Maelezo",
+        "total": "Jumla",
+        "required": "Inahitajika",
+        "amountRequired": "Weka kiasi kikubwa kuliko sifuri",
+        "sameLedger": "Debiti na kredi haziwezi kuwa leja moja",
+        "lockedTotal": "Ratiba hii inagawa jumla kwa vipindi na tayari imepost, hivyo mistari yake haiwezi kubadilishwa.",
+        "appliesLater": "Mabadiliko yanatumika kwenye posti zijazo pekee. Posti zilizokwisha fanyika hazibadilishwi; zirekebishe kupitia vocha zake."
       }
     },
     "view": {

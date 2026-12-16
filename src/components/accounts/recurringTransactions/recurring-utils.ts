@@ -118,3 +118,93 @@ export const buildScheduleBody = (type: ScheduleTransactionType, values: any, sc
     description: item.description,
   })),
 });
+
+// ---- The lines of a schedule (what each posting contains) -----------------
+
+export type LedgerStub = { id: number; name: string } | null;
+
+export type ScheduleLine = {
+  // Stable across adds and removes, so each line keeps its own ledger pickers.
+  key: string;
+  debit: LedgerStub;
+  credit: LedgerStub;
+  amount: string;
+  description: string;
+};
+
+export type ScheduleLines = {
+  narration: string;
+  // The bank/source side kept at the top: credit of a payment or transfer,
+  // debit of a receipt. A journal voucher has none.
+  header: LedgerStub;
+  lines: ScheduleLine[];
+};
+
+let lineCounter = 0;
+export const newLineKey = () => `line-${++lineCounter}`;
+
+export const emptyScheduleLine = (): ScheduleLine => ({ key: newLineKey(), debit: null, credit: null, amount: '', description: '' });
+
+export const hasHeaderLedger = (type: ScheduleTransactionType) => type !== 'journal_voucher';
+
+// Which side of a line the user picks: the header takes the other side.
+export const pickedSides = (type: ScheduleTransactionType): { debit: boolean; credit: boolean } => ({
+  debit: type !== 'receipt',
+  credit: type === 'journal_voucher' || type === 'receipt',
+});
+
+const ledgerStub = (id?: number | null, name?: string | null): LedgerStub => (id ? { id, name: name ?? `#${id}` } : null);
+
+// `payload` is the schedule's stored payload as the show endpoint returns it,
+// with the ledger names resolved.
+export const scheduleLinesFromPayload = (payload: any): ScheduleLines => ({
+  narration: payload.narration ?? '',
+  header: ledgerStub(payload.header_ledger_id, payload.header_ledger_name),
+  lines: (payload.items ?? []).map((item: any) => ({
+    key: newLineKey(),
+    debit: ledgerStub(item.debit_ledger_id, item.debit_ledger_name),
+    credit: ledgerStub(item.credit_ledger_id, item.credit_ledger_name),
+    amount: String(item.amount ?? ''),
+    description: item.description ?? '',
+  })),
+});
+
+export const lineErrors = (type: ScheduleTransactionType, state: ScheduleLines, line: ScheduleLine) => {
+  const sides = pickedSides(type);
+  const headerId = state.header?.id;
+
+  return {
+    debit: sides.debit && !line.debit ? 'required' : null,
+    credit: sides.credit && !line.credit ? 'required' : null,
+    amount: !(Number(line.amount) > 0) ? 'amount' : null,
+    description: !line.description.trim() ? 'required' : null,
+    same:
+      (type === 'journal_voucher' && !!line.debit && line.debit.id === line.credit?.id) ||
+      ((type === 'payment' || type === 'fund_transfer') && !!line.debit && line.debit.id === headerId) ||
+      (type === 'receipt' && !!line.credit && line.credit.id === headerId),
+  };
+};
+
+export const scheduleLinesAreValid = (type: ScheduleTransactionType, state: ScheduleLines) =>
+  state.narration.trim() !== '' &&
+  state.narration.length <= 500 &&
+  (!hasHeaderLedger(type) || !!state.header) &&
+  state.lines.length > 0 &&
+  state.lines.every((line) => {
+    const errors = lineErrors(type, state, line);
+    return !errors.debit && !errors.credit && !errors.amount && !errors.description && !errors.same;
+  });
+
+// The part of the update body that the lines decide. The server derives the
+// ledger a type keeps at the top from header_ledger_id, so only the side the
+// user picks is sent on each line.
+export const scheduleLinesToBody = (type: ScheduleTransactionType, state: ScheduleLines) => ({
+  narration: state.narration.trim(),
+  header_ledger_id: hasHeaderLedger(type) ? state.header?.id : undefined,
+  items: state.lines.map((line) => ({
+    debit_ledger_id: line.debit?.id,
+    credit_ledger_id: line.credit?.id,
+    amount: Number(line.amount),
+    description: line.description.trim(),
+  })),
+});
