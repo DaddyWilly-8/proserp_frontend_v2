@@ -14,10 +14,13 @@ import {
   Autocomplete,
   Box,
   Button,
+  Checkbox,
   DialogActions,
+
   DialogContent,
   DialogTitle,
   Divider,
+  FormControlLabel,
   Grid,
   IconButton,
   InputAdornment,
@@ -228,6 +231,13 @@ const PurchaseBillFormDialog = ({ grn, order, existingBill, setOpenDialog }) => 
     [orderDetails, existingItemAmounts]
   );
 
+  // On an order that mixes VAT and non-VAT lines (some lines have a VAT %,
+  // others 0%), pre-tick "No VAT" on the 0% lines so one bill posts VAT
+  // only on the lines that carry it. The user can still change it.
+  const orderHasVatLines = (orderDetails?.purchase_order_items || []).some(
+    (item) => Number(item.vat_percentage) > 0 && !item.vat_exempted
+  );
+
   useEffect(() => {
     if (nonInventoryItems.length > 0) {
       replaceBillItems(
@@ -237,7 +247,8 @@ const PurchaseBillFormDialog = ({ grn, order, existingBill, setOpenDialog }) => 
           remaining_amount: Number(item.remaining_amount),
           amount: existingItemAmounts[item.id] ?? Number(item.remaining_amount),
           debit_ledger_id: null,
-          vat_exempted: Boolean(item.vat_exempted),
+          vat_exempted:
+            Boolean(item.vat_exempted) || (orderHasVatLines && !(Number(item.vat_percentage) > 0)),
         }))
       );
     }
@@ -396,6 +407,7 @@ const PurchaseBillFormDialog = ({ grn, order, existingBill, setOpenDialog }) => 
           purchase_order_item_id: item.purchase_order_item_id,
           amount: item.amount,
           debit_ledger_id: item.debit_ledger_id || undefined,
+          vat_exempted: Boolean(item.vat_exempted),
         })),
       additional_costs: (formData.additional_costs || [])
         .filter((cost) => Number(cost.amount) > 0)
@@ -567,19 +579,19 @@ const PurchaseBillFormDialog = ({ grn, order, existingBill, setOpenDialog }) => 
                         p: 1.5,
                       }}
                     >
-                      <Grid container columnSpacing={2} rowSpacing={1} alignItems='center'>
-                        <Grid size={{ xs: 12, sm: 4 }}>
-                          <Typography variant='body2' noWrap title={field.product_name}>
-                            {field.product_name}
-                          </Typography>
-                          <Typography variant='caption' color='text.secondary'>
-                            {dictionary.forms.grns.purchaseBillForm.labels.remaining}{' '}
-                            {Number(field.remaining_amount).toLocaleString(undefined, {
-                              minimumFractionDigits: 2,
-                            })}
-                          </Typography>
-                        </Grid>
-                        <Grid size={{ xs: 12, sm: 4 }}>
+                      <Box sx={{ mb: 1.5 }}>
+                        <Typography variant='body2' sx={{ fontWeight: 500, wordBreak: 'break-word' }}>
+                          {field.product_name}
+                        </Typography>
+                        <Typography variant='caption' color='text.secondary'>
+                          {dictionary.forms.grns.purchaseBillForm.labels.remaining}{' '}
+                          {Number(field.remaining_amount).toLocaleString(undefined, {
+                            minimumFractionDigits: 2,
+                          })}
+                        </Typography>
+                      </Box>
+                      <Grid container columnSpacing={2} rowSpacing={1.5} alignItems='center'>
+                        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                           <Controller
                             name={`items.${index}.amount`}
                             control={control}
@@ -601,7 +613,7 @@ const PurchaseBillFormDialog = ({ grn, order, existingBill, setOpenDialog }) => 
                             )}
                           />
                         </Grid>
-                        <Grid size={{ xs: 12, sm: 4 }}>
+                        <Grid size={{ xs: 12, sm: 6, md: 5 }}>
                           <Controller
                             name={`items.${index}.debit_ledger_id`}
                             control={control}
@@ -613,6 +625,29 @@ const PurchaseBillFormDialog = ({ grn, order, existingBill, setOpenDialog }) => 
                               />
                             )}
                           />
+                        </Grid>
+                        <Grid size={{ xs: 12, md: 3 }}>
+                          <Controller
+                            name={`items.${index}.vat_exempted`}
+                            control={control}
+                            render={({ field: vatField }) => (
+                              <FormControlLabel
+                                sx={{ mx: 0 }}
+                                control={
+                                  <Checkbox
+                                    size='small'
+                                    checked={Boolean(vatField.value)}
+                                    onChange={(e) => vatField.onChange(e.target.checked)}
+                                  />
+                              }
+                              label={
+                                <Typography variant='body2'>
+                                  {dictionary.forms.grns.purchaseBillForm.labels.noVatOnLine}
+                                </Typography>
+                              }
+                            />
+                          )}
+                        />
                         </Grid>
                       </Grid>
                     </Box>

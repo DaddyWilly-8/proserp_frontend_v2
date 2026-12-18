@@ -743,6 +743,7 @@
         "description": "Description",
         "amount": "Amount",
         "remaining": "Remaining:",
+        "noVatOnLine": "No VAT on this line",
         "vatExemptParen": "(VAT Exempt)",
         "netPayableToSupplier": "Net Payable to Supplier"
       },

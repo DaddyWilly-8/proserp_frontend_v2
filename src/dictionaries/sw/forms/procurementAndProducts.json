@@ -743,6 +743,7 @@
         "description": "Maelezo",
         "amount": "Kiasi",
         "remaining": "Kilichosalia:",
+        "noVatOnLine": "Hakuna VAT kwenye mstari huu",
         "vatExemptParen": "(Imesamehewa VAT)",
         "netPayableToSupplier": "Jumla Halisi Inayolipwa kwa Msambazaji"
       },
