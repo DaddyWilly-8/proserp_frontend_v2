@@ -16,11 +16,11 @@ import {
   LinearProgress,
   TextField,
 } from '@mui/material';
-import { DateTimePicker } from '@mui/x-date-pickers';
+import { DatePicker } from '@mui/x-date-pickers';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import { useSnackbar } from 'notistack';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import * as yup from 'yup';
 import humanResourcesServices from '../../../humanResourcesServices';
@@ -204,21 +204,12 @@ const MyHrLeaveRequestsForm = ({
     ]
   );
 
-  // Auto-fills days_requested whenever the type or dates actually change —
-  // skips the render right after reset() (opening the dialog, or switching
-  // which leaveRequest is being edited) so an existing request's stored
-  // days_requested isn't silently overwritten just from being opened; only
-  // a real edit to type/dates recomputes it. The user can still hand-edit
-  // the field afterward — that only gets reset if type/dates change again.
-  const skipNextAutoDays = useRef(true);
+  // days_requested is never typed: it is always the day count between the
+  // chosen dates (per the leave type's Saturday/Sunday convention), and the
+  // server recomputes it the same way on save. Keeping the field in step
+  // here — including when an existing request is opened — means what is
+  // shown is exactly what will be stored and what approvers will see.
   useEffect(() => {
-    skipNextAutoDays.current = true;
-  }, [leaveRequest]);
-  useEffect(() => {
-    if (skipNextAutoDays.current) {
-      skipNextAutoDays.current = false;
-      return;
-    }
     if (computedDays !== null) {
       setValue('days_requested', computedDays, {
         shouldValidate: true,
@@ -323,47 +314,15 @@ const MyHrLeaveRequestsForm = ({
 
             <Grid size={{ xs: 12, md: 6 }}>
               <Div sx={{ mt: 1, mb: 1 }}>
-                <TextField
-                  label={t.labels.daysRequested}
-                  size='small'
-                  fullWidth
-                  error={
-                    !!errors?.days_requested ||
-                    !!getValidationMessage(validationErrors, 'days_requested')
-                  }
-                  helperText={
-                    errors.days_requested?.message ||
-                    getValidationMessage(validationErrors, 'days_requested') ||
-                    daysRequestedHint
-                  }
-                  slotProps={{
-                    formHelperText: {
-                      sx: {
-                        color:
-                          !errors?.days_requested &&
-                          computedDays !== null &&
-                          Number(watchedDaysRequested) !== computedDays
-                            ? 'warning.main'
-                            : undefined,
-                      },
-                    },
-                  }}
-                  {...register('days_requested')}
-                />
-              </Div>
-            </Grid>
-
-            <Grid size={{ xs: 12, md: 6 }}>
-              <Div sx={{ mt: 1, mb: 1 }}>
                 <Controller
                   name='start_date'
                   control={control}
                   render={({ field }) => (
-                    <DateTimePicker
+                    <DatePicker
                       label={t.labels.startDate}
                       value={field.value ? dayjs(field.value) : null}
                       onChange={(newValue) => {
-                        field.onChange(newValue ? newValue.toISOString() : '');
+                        field.onChange(newValue ? newValue.format('YYYY-MM-DD') : '');
                       }}
                       slotProps={{
                         textField: {
@@ -395,11 +354,11 @@ const MyHrLeaveRequestsForm = ({
                   name='end_date'
                   control={control}
                   render={({ field }) => (
-                    <DateTimePicker
+                    <DatePicker
                       label={t.labels.endDate}
                       value={field.value ? dayjs(field.value) : null}
                       onChange={(newValue) => {
-                        field.onChange(newValue ? newValue.toISOString() : '');
+                        field.onChange(newValue ? newValue.format('YYYY-MM-DD') : '');
                       }}
                       slotProps={{
                         textField: {
@@ -418,6 +377,34 @@ const MyHrLeaveRequestsForm = ({
                       }}
                     />
                   )}
+                />
+              </Div>
+            </Grid>
+
+            <Grid size={{ xs: 12, md: 6 }}>
+              <Div sx={{ mt: 1, mb: 1 }}>
+                <TextField
+                  label={t.labels.daysRequested}
+                  size='small'
+                  fullWidth
+                  error={
+                    !!errors?.days_requested ||
+                    !!getValidationMessage(validationErrors, 'days_requested')
+                  }
+                  helperText={
+                    errors.days_requested?.message ||
+                    getValidationMessage(validationErrors, 'days_requested') ||
+                    daysRequestedHint
+                  }
+                  slotProps={{
+                    input: { readOnly: true },
+                    formHelperText: {
+                      sx: {
+                        color: undefined,
+                      },
+                    },
+                  }}
+                  {...register('days_requested')}
                 />
               </Div>
             </Grid>
