@@ -19,6 +19,7 @@ import { CostCenter } from '../masters/costCenters/CostCenterType';
 import QuickLinks from './QuickLinks';
 import { readShowFigures, writeShowFigures } from './showFiguresPreference';
 import PageLoadingSkeleton from '@/shared/ProgressIndicators/PageLoadingSkeleton';
+import { AnnouncementBanner } from '@/shared/AnnouncementBanner';
 
 const OrganizationCalendar = lazy(() => import('./OrganizationCalendar'));
 const Filters = lazy(() => import('./Filters'));
@@ -152,19 +153,21 @@ function Dashboard() {
         <DashboardContext.Provider
           value={{ chartFilters, setChartFilters, showFigures, setShowFigures }}
         >
-          {/* <AnnouncementBanner
-            id='customer-service-month-2026'
-            startDate='2026-10-01'
-            endDate='2026-10-31'
+          <AnnouncementBanner
+            id='merry-christmas-2026'
+            startDate='2026-12-24'
+            endDate='2026-12-26'
+            icon='🎄'
+            title='Merry Christmas!'
             message={
               <>
-                <strong>Happy Customer Service Month!</strong> Thank you for
-                trusting ProsERP to be part of your business journey. Your
-                trust and continued partnership inspire us to serve you
-                better every day.
+                Thank you for trusting ProsERP to be part of your business
+                journey this year. Wishing you and your team a joyous
+                Christmas filled with peace, prosperity, and continued
+                success.
               </>
             }
-          /> */}
+          />
           {active_subscriptions.length === 0 && (
             <Card sx={{ my: 1, p: 1 }}>
               <Alert sx={{ m: 1 }} severity='warning'>
