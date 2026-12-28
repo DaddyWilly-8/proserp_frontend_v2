@@ -4,7 +4,8 @@ import PageFooter from '@/components/pdf/PageFooter';
 import pdfStyles from '@/components/pdf/pdf-styles';
 import PdfLogo from '@/components/pdf/PdfLogo';
 import { PERMISSIONS } from '@/utilities/constants/permissions';
-import { Document, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import React from 'react';
 
 const styles = pdfStyles;
@@ -44,7 +45,7 @@ function PurchaseOrderPDF({
       producer='ProsERP'
       keywords={order.stakeholder?.name}
     >
-      <Page size='A4' style={styles.page}>
+      <PdfPage organization={organization} size='A4'>
         {order.status === 'Closed' && order.closures?.length > 0 && (
           <View style={styles.watermark} fixed>
             <Text style={styles.watermarkText}>CLOSED</Text>
@@ -674,7 +675,7 @@ function PurchaseOrderPDF({
         )}
 
         <PageFooter />
-      </Page>
+      </PdfPage>
     </Document>
   );
 }

@@ -1,7 +1,8 @@
 import { readableDate } from '@/app/helpers/input-sanitization-helpers';
 import PdfLogo from '@/components/pdf/PdfLogo';
 import pdfStyles from '@/components/pdf/pdf-styles';
-import { Document, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 
 type StaffLoanRow = {
   employee_number: string;
@@ -73,7 +74,7 @@ export default function StaffLoanReportDocument({
       creator={` ${userName} | Powered By ProsERP`}
       producer='ProsERP'
     >
-      <Page size='A4' orientation='landscape' style={pdfStyles.page}>
+      <PdfPage organization={organization} size='A4' orientation='landscape'>
         <View style={{ ...pdfStyles.tableRow, marginBottom: 20 }}>
           <View style={{ flex: 1, maxWidth: 120 }}>
             <PdfLogo organization={organization} />
@@ -158,7 +159,7 @@ export default function StaffLoanReportDocument({
             </View>
           )}
         </View>
-      </Page>
+      </PdfPage>
     </Document>
   );
 }

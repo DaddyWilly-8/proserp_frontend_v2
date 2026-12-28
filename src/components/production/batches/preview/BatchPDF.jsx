@@ -1,7 +1,8 @@
 import { readableDate } from '@/app/helpers/input-sanitization-helpers';
 import pdfStyles from '@/components/pdf/pdf-styles';
 import PdfLogo from '@/components/pdf/PdfLogo';
-import { Document, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import React from 'react';
 
 function BatchPDF({ batch, organization }) {
@@ -25,7 +26,7 @@ function BatchPDF({ batch, organization }) {
       creator={batch.creator?.name | `Powered By ProsERP`}
       producer='ProsERP'
     >
-        <Page size="A4" style={pdfStyles.page}>
+        <PdfPage organization={organization} size="A4">
             <View style={{ ...pdfStyles.tableRow, marginBottom: 20 }}>
                 <View style={{ flex: 1, maxWidth: (organization?.logo_path ? 130 : 250) }}>
                     <PdfLogo organization={organization} />
@@ -252,7 +253,7 @@ function BatchPDF({ batch, organization }) {
                     <Text style={{...pdfStyles.minInfo }}>{batch.remarks}</Text>
                 </View>
             </View>
-        </Page>
+        </PdfPage>
     </Document>
   );
 }

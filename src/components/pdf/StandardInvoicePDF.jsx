@@ -1,5 +1,6 @@
 import { readableDate } from '@/app/helpers/input-sanitization-helpers';
-import { Document, Font, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Font, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import DocumentStakeholders from './DocumentStakeholders';
 import PageFooter from './PageFooter';
 import pdfStyles from './pdf-styles';
@@ -86,7 +87,7 @@ function StandardInvoicePDF({
       producer='ProsERP'
       keywords={meta.keywords}
     >
-      <Page size='A4' orientation={orientation} style={pdfStyles.page}>
+      <PdfPage organization={organization} size='A4' orientation={orientation}>
         <View style={{ ...pdfStyles.tableRow, marginBottom: 10 }}>
           <View
             style={{ flex: 1, maxWidth: organization?.logo_path ? 130 : 250 }}
@@ -221,7 +222,7 @@ function StandardInvoicePDF({
         </View>
 
         <PageFooter />
-      </Page>
+      </PdfPage>
     </Document>
   );
 }

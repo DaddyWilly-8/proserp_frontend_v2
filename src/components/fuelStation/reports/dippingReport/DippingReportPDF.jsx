@@ -1,7 +1,8 @@
 import { readableDate } from '@/app/helpers/input-sanitization-helpers';
 import pdfStyles from '@/components/pdf/pdf-styles';
 import PdfLogo from '@/components/pdf/PdfLogo';
-import { Document, Font, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Font, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import { useMemo } from 'react';
 
 function DippingReportPDF({
@@ -169,7 +170,7 @@ function DippingReportPDF({
       creator='Powered By ProsERP'
       producer='ProsERP'
     >
-      <Page size='A3' orientation={pageOrientation} style={pdfStyles.page}>
+      <PdfPage organization={organization} size='A3' orientation={pageOrientation}>
         <View style={{ ...pdfStyles.tableRow, marginBottom: 20 }}>
           <View
             style={{ flex: 1, maxWidth: organization?.logo_path ? 130 : 250 }}
@@ -1348,7 +1349,7 @@ function DippingReportPDF({
             </View>
           </View>
         </View>
-      </Page>
+      </PdfPage>
     </Document>
   );
 }

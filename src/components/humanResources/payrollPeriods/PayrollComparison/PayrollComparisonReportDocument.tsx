@@ -2,7 +2,8 @@ import { readableDate } from '@/app/helpers/input-sanitization-helpers';
 import { CostCenter } from '@/components/masters/costCenters/CostCenterType';
 import PdfLogo from '@/components/pdf/PdfLogo';
 import pdfStyles from '@/components/pdf/pdf-styles';
-import { Document, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 
 type Metric = {
   period_a: number;
@@ -103,7 +104,7 @@ export default function PayrollComparisonReportDocument({
       creator={` ${userName} | Powered By ProsERP`}
       producer='ProsERP'
     >
-      <Page size='A4' style={pdfStyles.page}>
+      <PdfPage organization={organization} size='A4'>
         <View style={{ ...pdfStyles.tableRow, marginBottom: 20 }}>
           <View style={{ flex: 1, maxWidth: 120 }}>
             <PdfLogo organization={organization} />
@@ -248,7 +249,7 @@ export default function PayrollComparisonReportDocument({
               ))}
             </View>
           ))}
-      </Page>
+      </PdfPage>
     </Document>
   );
 }

@@ -2,7 +2,9 @@ import { readableDate } from '@/app/helpers/input-sanitization-helpers';
 import pdfStyles from '@/components/pdf/pdf-styles';
 import PdfLogo from '@/components/pdf/PdfLogo';
 import { CostReportResponse } from './productionReportsServices';
-import { Document, Page, StyleSheet, Text, View } from '@react-pdf/renderer';
+import { Document, StyleSheet, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
+import { getLetterhead } from '@/components/pdf/letterhead';
 import { Organization } from '@/types/auth-types';
 
 type ByProductBatch = {
@@ -202,7 +204,7 @@ const ProductionCostReportPdf = ({
       author={user?.name || ''}
       creator='ERP System'
     >
-      <Page size='A4' orientation='landscape' style={styles.page}>
+      <PdfPage organization={organization as Organization} size='A4' orientation='landscape' style={styles.page}>
         <View style={styles.headerRow}>
           <View style={{ flex: 1, maxWidth: 120 }}>
             <PdfLogo organization={organization as Organization} />
@@ -488,7 +490,7 @@ const ProductionCostReportPdf = ({
           </>
         )}
 
-        <View style={styles.footer} fixed>
+        <View style={[styles.footer, { bottom: 12 + (getLetterhead(organization, 'A4', 'landscape').footer?.height ?? 0) }]} fixed>
           <Text style={styles.footerText}>{dict.productionCostReport}</Text>
           <Text
             style={styles.footerText}
@@ -498,7 +500,7 @@ const ProductionCostReportPdf = ({
           />
           <Text style={styles.footerText}>{dict.period}: {periodLabel}</Text>
         </View>
-      </Page>
+      </PdfPage>
     </Document>
   );
 };

@@ -21,7 +21,8 @@ import {
   Typography,
 } from '@mui/material';
 import { DateTimePicker } from '@mui/x-date-pickers';
-import { Document, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import dayjs from 'dayjs';
 import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -69,15 +70,13 @@ const ReportDocument = ({
       producer='ProsERP'
       title={dict.documentTitle.replace('{from}', readableDate(reportData?.filters?.from, true)).replace('{to}', readableDate(reportData?.filters?.to, true))}
     >
-      <Page
+      <PdfPage organization={authOrganization.organization}
         size='A4'
         orientation={
           checkOrganizationPermission(PERMISSIONS.ACCOUNTS_REPORTS)
             ? 'landscape'
             : 'portrait'
-        }
-        style={pdfStyles.page}
-      >
+        }>
         <View style={pdfStyles.table}>
           <View style={{ ...pdfStyles.tableRow, marginBottom: 20 }}>
             <View style={{ flex: 1, maxWidth: 120 }}>
@@ -427,7 +426,7 @@ const ReportDocument = ({
             </Text>
           </View>
         </View>
-      </Page>
+      </PdfPage>
     </Document>
   ) : (
     ''

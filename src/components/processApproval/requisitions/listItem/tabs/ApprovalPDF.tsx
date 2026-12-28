@@ -3,8 +3,10 @@ import PageFooter from '@/components/pdf/PageFooter';
 import PageNumber from '@/components/pdf/PageNumber';
 import pdfStyles from '@/components/pdf/pdf-styles';
 import PdfLogo from '@/components/pdf/PdfLogo';
+import PdfPage from '@/components/pdf/PdfPage';
+import { getLetterhead } from '@/components/pdf/letterhead';
 import { Organization, User } from '@/types/auth-types';
-import { Document, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Text, View } from '@react-pdf/renderer';
 import React from 'react';
 import { Requisition, RequisitionItem } from '../../../RequisitionType';
 
@@ -85,7 +87,7 @@ function ApprovalPDF({
       creator='ProsERP'
       producer='ProsERP'
     >
-      <Page size='A4' style={pdfStyles.page}>
+      <PdfPage organization={organization}>
         {approval.status?.toLowerCase() === 'rejected' && (
           <View style={pdfStyles.watermark} fixed>
             <Text style={pdfStyles.watermarkText}>REJECTED</Text>
@@ -564,7 +566,8 @@ function ApprovalPDF({
             ...pdfStyles.tableRow,
             marginBottom: 10,
             position: 'absolute',
-            bottom: 20,
+            // Kept above the letterhead footer image when there is one
+            bottom: 20 + (getLetterhead(organization).footer?.height ?? 0),
             width: '100%',
             borderBottomColor: 'black',
             borderBottomWidth: 1,
@@ -591,7 +594,7 @@ function ApprovalPDF({
 
         <PageFooter />
         <PageNumber />
-      </Page>
+      </PdfPage>
     </Document>
   );
 }

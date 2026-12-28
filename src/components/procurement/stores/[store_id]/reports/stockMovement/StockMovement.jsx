@@ -41,7 +41,8 @@ import {
   useMediaQuery,
 } from '@mui/material';
 import { DateTimePicker } from '@mui/x-date-pickers';
-import { Document, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import { useSnackbar } from 'notistack';
@@ -85,7 +86,7 @@ const ReportDocument = ({
       producer='ProsERP'
       title={dict.pdfDocumentTitle.replace('{store}', store.name).replace('{title}', reportTitle).replace('{from}', readableDate(movementsData.filters.from, true)).replace('{to}', readableDate(movementsData.filters.to, true))}
     >
-      <Page size='A3' orientation={'landscape'} style={pdfStyles.page}>
+      <PdfPage organization={authOrganization.organization} size='A3' orientation={'landscape'}>
         <View style={pdfStyles.table}>
           <View style={{ ...pdfStyles.tableRow, marginBottom: 20 }}>
             <View style={{ flex: 1, maxWidth: 120 }}>
@@ -539,7 +540,7 @@ const ReportDocument = ({
             );
           })}
         </View>
-      </Page>
+      </PdfPage>
     </Document>
   ) : (
     ''

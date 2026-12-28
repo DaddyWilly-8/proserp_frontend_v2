@@ -63,6 +63,7 @@ import { Employee } from '../../employees/EmployeesType';
 import humanResourcesServices from '../../humanResourcesServices';
 import AddAdjustmentsBatchDialog from './AddAdjustmentsBatchDialog';
 import LogAbsenceBatchDialog from './LogAbsenceBatchDialog';
+import LogAbsenceRangeDialog from './LogAbsenceRangeDialog';
 import LogOvertimeBatchDialog from './LogOvertimeBatchDialog';
 
 interface PayrollPeriodAdjustmentsTabProps {
@@ -370,6 +371,7 @@ const PayrollPeriodAdjustmentsTab = ({
   >(null);
   const [overtimeBatchDialogOpen, setOvertimeBatchDialogOpen] = useState(false);
   const [absenceBatchDialogOpen, setAbsenceBatchDialogOpen] = useState(false);
+  const [absenceRangeDialogOpen, setAbsenceRangeDialogOpen] = useState(false);
 
   const monthKey = MONTH_KEYS[month - 1];
   const monthName = (monthKey && (t.common.months as Record<string, string>)[monthKey]) || month;
@@ -1664,6 +1666,7 @@ const PayrollPeriodAdjustmentsTab = ({
             </span>
           </Tooltip>
         ) : tabValue === 3 ? (
+          <>
           <Tooltip
             title={
               isPeriodLocked
@@ -1688,6 +1691,31 @@ const PayrollPeriodAdjustmentsTab = ({
               </Button>
             </span>
           </Tooltip>
+          <Tooltip
+            title={
+              isPeriodLocked
+                ? t.adjustmentsTab.locked.absence.replace('{status}', String(lockedStatus))
+                : ''
+            }
+          >
+            <span>
+              <Button
+                variant='outlined'
+                startIcon={<EventBusyOutlined />}
+                onClick={() => setAbsenceRangeDialogOpen(true)}
+                disabled={isPeriodLocked}
+                sx={{
+                  borderRadius: 2,
+                  textTransform: 'none',
+                  fontWeight: 600,
+                  width: { xs: '100%', md: 'auto' },
+                }}
+              >
+                Log by Date Range
+              </Button>
+            </span>
+          </Tooltip>
+          </>
         ) : tabValue === 4 ? (
           <Tooltip
             title={
@@ -2777,6 +2805,17 @@ const PayrollPeriodAdjustmentsTab = ({
         periodStart={periodStart}
         periodEnd={periodEnd}
         defaultDate={defaultOvertimeDate()}
+        monthName={monthName}
+        year={year}
+        onSaved={refetchAdjustments}
+      />
+
+      <LogAbsenceRangeDialog
+        open={absenceRangeDialogOpen}
+        onClose={() => setAbsenceRangeDialogOpen(false)}
+        payrollPeriodId={payrollPeriodId}
+        periodStart={periodStart}
+        periodEnd={periodEnd}
         monthName={monthName}
         year={year}
         onSaved={refetchAdjustments}

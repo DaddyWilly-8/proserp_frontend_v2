@@ -1,5 +1,6 @@
 import React from 'react';
-import { Text, View, Document, Page } from '@react-pdf/renderer';
+import { Text, View, Document } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import pdfStyles from '../../pdf/pdf-styles';
 import PdfLogo from '../../pdf/PdfLogo';
 import PageFooter from '../../pdf/PageFooter';
@@ -25,7 +26,7 @@ function PurchaseBillPDF({ bill, organization }) {
       producer='ProsERP'
       keywords={bill.stakeholder?.name}
     >
-      <Page size='A4' style={styles.page}>
+      <PdfPage organization={organization} size='A4'>
         <View style={{ ...pdfStyles.tableRow, marginBottom: 20 }}>
           <View style={{ flex: 1, maxWidth: organization?.logo_path ? 130 : 250 }}>
             <PdfLogo organization={organization} />
@@ -368,7 +369,7 @@ function PurchaseBillPDF({ bill, organization }) {
           </View>
         </View>
         <PageFooter />
-      </Page>
+      </PdfPage>
     </Document>
   );
 }

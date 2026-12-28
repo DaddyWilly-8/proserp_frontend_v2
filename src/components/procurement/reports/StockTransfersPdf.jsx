@@ -2,7 +2,8 @@ import React from 'react';
 import { readableDate, reportCostCentersToShow } from '@/app/helpers/input-sanitization-helpers';
 import pdfStyles from '@/components/pdf/pdf-styles';
 import PdfLogo from '@/components/pdf/PdfLogo';
-import { Document, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 
 const formatQuantity = (value) =>
   Number(value).toLocaleString(undefined, { maximumFractionDigits: 4 });
@@ -71,7 +72,7 @@ const StockTransfersPdf = ({ report, authOrganization, user, dict }) => {
       producer='ProsERP'
       title={`${dict.title} ${period}`}
     >
-      <Page size='A4' orientation='landscape' style={pdfStyles.page}>
+      <PdfPage organization={authOrganization.organization} size='A4' orientation='landscape'>
         <View style={pdfStyles.table}>
           <View style={{ ...pdfStyles.tableRow, marginBottom: 20 }}>
             <View style={{ flex: 1, maxWidth: 120 }}>
@@ -149,7 +150,7 @@ const StockTransfersPdf = ({ report, authOrganization, user, dict }) => {
         <Text style={{ ...pdfStyles.minInfo, marginTop: 8 }}>
           {dict.pendingNote}
         </Text>
-      </Page>
+      </PdfPage>
     </Document>
   );
 };

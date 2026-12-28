@@ -24,7 +24,8 @@ import {
   Chip,
 } from '@mui/material';
 import { DateTimePicker } from '@mui/x-date-pickers';
-import { Document, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import dayjs from 'dayjs';
 import { useSnackbar } from 'notistack';
 import React, { useCallback, useEffect, useState } from 'react';
@@ -228,7 +229,7 @@ const ReportDocument: React.FC<ReportDocumentProps> = ({
       producer='ProsERP'
       title={`${ledger?.name || ledgerName} Statement ${readableDate(transactionsData.filters.from)} to ${readableDate(transactionsData.filters.to)}`}
     >
-      <Page size='A4' orientation={hasForeignCurrency ? 'landscape' : 'portrait'} style={pdfStyles.page}>
+      <PdfPage organization={authOrganization.organization} size='A4' orientation={hasForeignCurrency ? 'landscape' : 'portrait'}>
         <View style={pdfStyles.table}>
           {/* Header Section */}
           <View style={{ ...pdfStyles.tableRow, marginBottom: 20 }}>
@@ -429,7 +430,7 @@ const ReportDocument: React.FC<ReportDocumentProps> = ({
           </View>
         </View>
         <PageFooter />
-      </Page>
+      </PdfPage>
     </Document>
   ) : null;
 };

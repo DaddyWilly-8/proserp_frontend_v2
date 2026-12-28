@@ -40,7 +40,8 @@ import {
   useMediaQuery,
 } from '@mui/material';
 import { DateTimePicker } from '@mui/x-date-pickers';
-import { Document, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import React, { useEffect, useState } from 'react';
@@ -154,11 +155,9 @@ const ReportDocument = ({
       title={`${store.name} Stock Report ${reportPeriod}`}
       producer='ProsERP'
     >
-      <Page
+      <PdfPage organization={authOrganization.organization}
         size='A4'
-        orientation={withDetails ? 'landscape' : 'portrait'}
-        style={pdfStyles.page}
-      >
+        orientation={withDetails ? 'landscape' : 'portrait'}>
         <View style={pdfStyles.table}>
           <View style={{ ...pdfStyles.tableRow, marginBottom: 20 }}>
             <View style={{ flex: 1, maxWidth: 120 }}>
@@ -319,7 +318,7 @@ const ReportDocument = ({
             )}
           </View>
         </View>
-      </Page>
+      </PdfPage>
     </Document>
   ) : (
     ''

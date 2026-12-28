@@ -2,7 +2,8 @@ import { readableDate } from '@/app/helpers/input-sanitization-helpers';
 import PageFooter from '@/components/pdf/PageFooter';
 import PdfLogo from '@/components/pdf/PdfLogo';
 import pdfStyles from '@/components/pdf/pdf-styles';
-import { Document, Font, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Font, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import CashierListSummaryPDF from './CashierListSummaryPDF';
 
 function SalesShiftPDF({
@@ -148,11 +149,9 @@ function SalesShiftPDF({
       creator={`Powered By ProsERP`}
       producer='ProsERP'
     >
-      <Page
+      <PdfPage organization={organization}
         size='A4'
-        orientation={`${openDetails ? 'portrait' : 'landscape'}`}
-        style={pdfStyles.page}
-      >
+        orientation={`${openDetails ? 'portrait' : 'landscape'}`}>
         {/* ================= HEADER ================= */}
         <View style={{ ...pdfStyles.tableRow, marginBottom: 20 }}>
           <View
@@ -1748,7 +1747,7 @@ function SalesShiftPDF({
         )}
 
         <PageFooter />
-      </Page>
+      </PdfPage>
     </Document>
   );
 }

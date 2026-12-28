@@ -34,7 +34,14 @@
       "darkColor": "Dark Color (Hex)",
       "contrastText": "Accessible Text Color (Hex)",
       "tagline": "Official Tagline (Max 50 chars)",
-      "preview": "Brand Preview"
+      "preview": "Brand Preview",
+      "pdfTemplate": "PDF Template",
+      "standardTemplate": "Standard",
+      "letterheadTemplate": "Letterhead",
+      "headerImage": "Header Image (optional)",
+      "footerImage": "Footer Image (optional)",
+      "hideContacts": "My artwork shows the company name and contacts, so leave them out of documents",
+      "hideTaxNumbers": "My artwork shows the TIN and VRN, so leave them out of documents"
     },
     "placeholders": {
       "name": "e.g. Acme Corporation Ltd",
@@ -114,7 +121,9 @@
       "tin": "Official tax ID issued by government",
       "vrn": "Required if VAT-registered (format: VAT123456789)",
       "recordingStart": "This date determines your fiscal year reporting",
-      "brandColors": "These colors will be used across all platforms"
+      "brandColors": "These colors will be used across all platforms",
+      "pdfTemplate": "Layout used on PDF documents",
+      "letterheadImage": "Full page width, PNG or JPG, up to 2MB"
     }
   },
 

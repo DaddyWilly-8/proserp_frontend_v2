@@ -1183,6 +1183,11 @@ humanResourcesServices.addPeriodAbsenceBatch = async (payload) => {
     const { data } = await axios.post('/api/humanResources/payrollPeriods/period-adjustments-template/absences/add-batch', payload);
     return data;
 }
+humanResourcesServices.addPeriodAbsenceRange = async (payload) => {
+    const { data } = await axios.post('/api/humanResources/payrollPeriods/period-adjustments-template/absences/add-range', payload);
+    return data;
+}
+
 humanResourcesServices.updatePeriodAbsence = async (absenceEntry) => {
     const { data } = await axios.put(`/api/humanResources/payrollPeriods/period-adjustments-template/absences/${absenceEntry.id}/update`, absenceEntry);
     return data;

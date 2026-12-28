@@ -34,7 +34,14 @@
       "darkColor": "Rangi ya Giza (Hex)",
       "contrastText": "Rangi ya Maandishi Yenye Ufikiaji (Hex)",
       "tagline": "Kauli Mbiu Rasmi (Herufi 50 kwa upeo)",
-      "preview": "Hakiki ya Utabasamu"
+      "preview": "Hakiki ya Utabasamu",
+      "pdfTemplate": "Kiolezo cha PDF",
+      "standardTemplate": "Kawaida",
+      "letterheadTemplate": "Karatasi yenye Nembo",
+      "headerImage": "Picha ya Kichwa (si lazima)",
+      "footerImage": "Picha ya Chini (si lazima)",
+      "hideContacts": "Picha zangu zinaonyesha jina na mawasiliano ya kampuni, usiyarudie kwenye hati",
+      "hideTaxNumbers": "Picha zangu zinaonyesha TIN na VRN, usizirudie kwenye hati"
     },
     "placeholders": {
       "name": "Mf. Kampuni Ya ABC Ltd",
@@ -114,7 +121,9 @@
       "tin": "Nambari ya utambulisho wa ushuru kutoka serikalini",
       "vrn": "Inahitajika kwa mashirika yaliyosajiliwa kwa VAT (umbizo: VAT123456789)",
       "recordingStart": "Tarehe hii itaamua mwaka wa fedha wa kuripoti",
-      "brandColors": "Rangi hizi zitumika katika majukwaa yote"
+      "brandColors": "Rangi hizi zitumika katika majukwaa yote",
+      "pdfTemplate": "Mpangilio unaotumika kwenye hati za PDF",
+      "letterheadImage": "Upana wote wa ukurasa, PNG au JPG, isizidi 2MB"
     }
   },
 

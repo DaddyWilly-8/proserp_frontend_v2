@@ -1,5 +1,6 @@
 import React from 'react';
-import { Document, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import pdfStyles from '../../pdf/pdf-styles';
 import PdfLogo from '../../pdf/PdfLogo';
 import PageNumber from '../../pdf/PageNumber';
@@ -24,7 +25,7 @@ const RolesPermissionsPdfDocument = ({
 
   return (
     <Document creator={`${user?.name} | Powered By ProsERP`} producer='ProsERP' title={dictionary.accessControlReports.tabs.rolesPermissions}>
-      <Page size='A4' style={pdfStyles.page}>
+      <PdfPage organization={authOrganization?.organization} size='A4'>
         <View style={{ ...pdfStyles.tableRow, marginBottom: 16 }}>
           <View style={{ flex: 1, maxWidth: 120 }}>
             <PdfLogo organization={authOrganization?.organization} />
@@ -82,7 +83,7 @@ const RolesPermissionsPdfDocument = ({
         </View>
 
         <PageNumber />
-      </Page>
+      </PdfPage>
     </Document>
   );
 };

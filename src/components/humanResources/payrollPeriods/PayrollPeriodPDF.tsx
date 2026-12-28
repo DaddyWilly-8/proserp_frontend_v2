@@ -3,7 +3,8 @@
 import { CostCenter } from '@/components/masters/costCenters/CostCenterType';
 import PdfLogo from '@/components/pdf/PdfLogo';
 import { Organization } from '@/types/auth-types';
-import { Document, Page, StyleSheet, Text, View } from '@react-pdf/renderer';
+import { Document, StyleSheet, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import { Employee } from '../employees/EmployeesType';
 import { ContractType } from '../employees/profile/employeesContracts/ContractType';
 
@@ -386,7 +387,7 @@ const PayrollPeriodPDF = ({
       author={(organization as any)?.name}
       subject={pv.pdfSubject}
     >
-      <Page size='A3' orientation='landscape' style={styles.page}>
+      <PdfPage organization={organization} size='A3' orientation='landscape' style={styles.page}>
         <View style={styles.headerRow}>
           <View style={{ width: 110 }}>
             <PdfLogo organization={organization} />
@@ -1036,7 +1037,7 @@ const PayrollPeriodPDF = ({
             </Text>
           </View>
         </View>
-      </Page>
+      </PdfPage>
     </Document>
   );
 };

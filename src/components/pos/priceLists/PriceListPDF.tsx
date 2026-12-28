@@ -1,5 +1,6 @@
 import React from 'react';
-import { Document, Image, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Image, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import pdfStyles from '../../pdf/pdf-styles';
 import PageFooter from '../../pdf/PageFooter';
 import PdfLogo from '../../pdf/PdfLogo';
@@ -48,7 +49,7 @@ const PriceListPDF: React.FC<PriceListPDFProps> = ({
       producer='ProsERP'
       title={`Pricelist from ${readableDate(priceList.effective_date)}`}
     >
-      <Page size="A4" style={pdfStyles.page}>
+      <PdfPage organization={organization} size="A4">
         <View style={pdfStyles.table}>
           <View style={{ ...pdfStyles.tableRow, marginBottom: 20 }}>
             <View style={{ flex: 1, maxWidth: 120 }}>
@@ -123,7 +124,7 @@ const PriceListPDF: React.FC<PriceListPDFProps> = ({
             ))}
           </View>
         <PageFooter />
-      </Page>
+      </PdfPage>
     </Document>
   );
 };

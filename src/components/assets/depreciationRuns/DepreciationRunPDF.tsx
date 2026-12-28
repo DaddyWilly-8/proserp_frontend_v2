@@ -4,7 +4,8 @@ import pdfStyles from '@/components/pdf/pdf-styles';
 import PdfLogo from '@/components/pdf/PdfLogo';
 import PageFooter from '@/components/pdf/PageFooter';
 import PageNumber from '@/components/pdf/PageNumber';
-import { Document, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import dayjs from 'dayjs';
 
 const fmt = (amount: number) =>
@@ -34,7 +35,7 @@ const DepreciationRunPDF: React.FC<DepreciationRunPDFProps> = ({ run, authOrgani
       producer="ProsERP"
       title={`Depreciation Run ${periodLabel}`}
     >
-      <Page size="A4" style={pdfStyles.page}>
+      <PdfPage organization={organization} size="A4">
         <View style={pdfStyles.table}>
           <View style={{ ...pdfStyles.tableRow, marginBottom: 20 }}>
             <View style={{ flex: 1, maxWidth: organization?.logo_path ? 130 : 250 }}>
@@ -138,7 +139,7 @@ const DepreciationRunPDF: React.FC<DepreciationRunPDFProps> = ({ run, authOrgani
 
         <PageFooter />
         <PageNumber />
-      </Page>
+      </PdfPage>
     </Document>
   ) : null;
 };

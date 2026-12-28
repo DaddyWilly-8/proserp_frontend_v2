@@ -2,7 +2,8 @@
 import { readableDate } from '@/app/helpers/input-sanitization-helpers';
 import pdfStyles from '@/components/pdf/pdf-styles';
 import PdfLogo from '@/components/pdf/PdfLogo';
-import { Document, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 
 const IncomeStatementPDF = ({
   reportData,
@@ -143,11 +144,9 @@ const IncomeStatementPDF = ({
       producer='ProsERP'
       title={`${t.incomeStatement.title} ${reportPeriod}`}
     >
-      <Page
+      <PdfPage organization={organization}
         size='A4'
-        style={pdfStyles.page}
-        orientation={mergedPeriods.length < 3 ? 'potrait' : 'landscape'}
-      >
+        orientation={mergedPeriods.length < 3 ? 'potrait' : 'landscape'}>
         <View style={pdfStyles.table}>
           <View style={{ ...pdfStyles.tableRow, marginBottom: 20 }}>
             <View
@@ -806,7 +805,7 @@ const IncomeStatementPDF = ({
             )}
           </View>
         </View>
-      </Page>
+      </PdfPage>
     </Document>
   ) : (
     ''

@@ -4,7 +4,8 @@
 import { readableDate } from '@/app/helpers/input-sanitization-helpers';
 import PdfLogo from '@/components/pdf/PdfLogo';
 import { Organization } from '@/types/auth-types';
-import { Document, Page, StyleSheet, Text, View } from '@react-pdf/renderer';
+import { Document, StyleSheet, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import { PayrollRunType } from '../payrollRuns/PayrollRunType';
 import { PayslipComputed } from '../payrollRuns/payslipCalculations';
 
@@ -447,11 +448,10 @@ const SalarySheetPDF = ({
       author={organization.name}
       subject={t.salarySheet.labels.salarySheet}
     >
-      <Page
+      <PdfPage organization={organization}
         size={allDetailed ? 'A3' : 'A4'}
         orientation='landscape'
-        style={styles.page}
-      >
+        style={styles.page}>
         {/* Company Header Info Block */}
         <View style={styles.headerRow}>
           <View style={{ width: 110 }}>
@@ -1604,7 +1604,7 @@ const SalarySheetPDF = ({
             </Text>
           </View>
         </View>
-      </Page>
+      </PdfPage>
     </Document>
   );
 };

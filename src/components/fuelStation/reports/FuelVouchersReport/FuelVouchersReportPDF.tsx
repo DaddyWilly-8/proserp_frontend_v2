@@ -1,6 +1,7 @@
 import pdfStyles from '@/components/pdf/pdf-styles';
 import PdfLogo from '@/components/pdf/PdfLogo';
-import { Document, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import dayjs from 'dayjs';
 
 interface FuelVouchersReportPDFProps {
@@ -54,7 +55,7 @@ function FuelVouchersReportPDF({
       creator={`Powered By ProsERP`}
       producer='ProsERP'
     >
-      <Page size='A4' orientation='landscape' style={pdfStyles.page}>
+      <PdfPage organization={organization} size='A4' orientation='landscape'>
         {/* ================= HEADER ================= */}
         <View style={{ ...pdfStyles.tableRow, marginBottom: 20 }}>
           <View
@@ -546,7 +547,7 @@ function FuelVouchersReportPDF({
             )}
           </View>
         </View>
-      </Page>
+      </PdfPage>
     </Document>
   );
 }

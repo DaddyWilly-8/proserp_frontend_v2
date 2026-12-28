@@ -2,7 +2,8 @@ import PageFooter from '@/components/pdf/PageFooter';
 import pdfStyles from '@/components/pdf/pdf-styles';
 import PdfLogo from '@/components/pdf/PdfLogo';
 import { Organization } from '@/types/auth-types';
-import { Document, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import dayjs from 'dayjs';
 import React from 'react';
 import { zeroIfNegligible } from '@/lib/utils/amounts';
@@ -88,7 +89,7 @@ function ProductSalesReportPDF({
       creator={`${printedBy || ''} | Powered By ProsERP`}
       producer='ProsERP'
     >
-      <Page size='A4' orientation='landscape' style={pdfStyles.page}>
+      <PdfPage organization={organization} size='A4' orientation='landscape'>
         <View style={{ ...pdfStyles.tableRow, marginBottom: 15 }}>
           <View style={{ flex: 1, maxWidth: organization?.logo_path ? 130 : 250 }}>
             <PdfLogo organization={organization} />
@@ -243,7 +244,7 @@ function ProductSalesReportPDF({
         )}
 
         <PageFooter />
-      </Page>
+      </PdfPage>
     </Document>
   );
 }

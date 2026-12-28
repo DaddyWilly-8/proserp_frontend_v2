@@ -2,7 +2,8 @@ import { readableDate } from '@/app/helpers/input-sanitization-helpers';
 import PageFooter from '@/components/pdf/PageFooter';
 import pdfStyles from '@/components/pdf/pdf-styles';
 import PdfLogo from '@/components/pdf/PdfLogo';
-import { Document, Page, Text, View } from '@react-pdf/renderer'
+import { Document, Text, View } from '@react-pdf/renderer'
+import PdfPage from '@/components/pdf/PdfPage'
 import React from 'react'
 
 function PurchaseGrnsReportPDF({organization,purchaseGrnsReport,dictionary}) {
@@ -41,7 +42,7 @@ function PurchaseGrnsReportPDF({organization,purchaseGrnsReport,dictionary}) {
       producer='ProsERP'
       keywords={purchaseGrnsReport.stakeholder?.name}
     >
-        <Page size={receivedItems.length > 8 ? "A3" : "A4"} orientation={receivedItems.length > 3 ? 'landscape' : null} style={pdfStyles.page}>
+        <PdfPage organization={organization} size={receivedItems.length > 8 ? "A3" : "A4"} orientation={receivedItems.length > 3 ? 'landscape' : null}>
             <View style={{ ...pdfStyles.tableRow, marginBottom: 30}}>
                 <View style={{ flex: 1, maxWidth: (organization?.logo_path ? 130 : 250)}}>
                     <PdfLogo organization={organization} />
@@ -120,7 +121,7 @@ function PurchaseGrnsReportPDF({organization,purchaseGrnsReport,dictionary}) {
             </View>
 
             <PageFooter/>
-        </Page> 
+        </PdfPage> 
     </Document>             
   )
 }

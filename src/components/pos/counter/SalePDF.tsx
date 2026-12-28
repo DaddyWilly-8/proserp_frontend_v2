@@ -1,4 +1,5 @@
 import { Document, Page, Text, View } from '@react-pdf/renderer'
+import PdfPage from '@/components/pdf/PdfPage'
 import React from 'react'
 import pdfStyles from '../../pdf/pdf-styles'
 import PdfLogo from '../../pdf/PdfLogo';
@@ -501,7 +502,7 @@ const SalePDF: React.FC<SalePDFProps> = ({ sale, organization, thermalPrinter = 
     )
 
     const PDFA4 = () => (
-        <Page size="A4" style={pdfStyles.page}>
+        <PdfPage organization={organization} size="A4">
             <View style={{ ...pdfStyles.tableRow, marginBottom: 20 }}>
                 <View style={{ flex: 1, maxWidth: (organization?.logo_path ? 130 : 250)}}>
                     <PdfLogo organization={organization} />
@@ -647,7 +648,7 @@ const SalePDF: React.FC<SalePDFProps> = ({ sale, organization, thermalPrinter = 
                 </View>
             </View>
             <PageFooter/>
-        </Page> 
+        </PdfPage> 
     )
     
     return (

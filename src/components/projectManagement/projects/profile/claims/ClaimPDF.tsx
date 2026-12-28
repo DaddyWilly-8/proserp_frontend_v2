@@ -5,7 +5,8 @@ import PageFooter from '@/components/pdf/PageFooter';
 import pdfStyles from '@/components/pdf/pdf-styles';
 import PdfLogo from '@/components/pdf/PdfLogo';
 import { Organization } from '@/types/auth-types';
-import { Document, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import React from 'react';
 
 interface RevenueLedger {
@@ -149,11 +150,9 @@ const ClaimPDF: React.FC<{
 
   return (
     <Document title={claim.claimNo} author={claim.creator?.name}>
-      <Page
+      <PdfPage organization={organization}
         size='A4'
-        orientation={openDetails ? 'landscape' : 'portrait'}
-        style={pdfStyles.page}
-      >
+        orientation={openDetails ? 'landscape' : 'portrait'}>
         <View
           style={{
             ...pdfStyles.tableRow,
@@ -750,7 +749,7 @@ const ClaimPDF: React.FC<{
         </View>
 
         <PageFooter />
-      </Page>
+      </PdfPage>
     </Document>
   );
 };

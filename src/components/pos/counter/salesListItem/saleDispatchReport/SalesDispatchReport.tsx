@@ -1,4 +1,5 @@
-import { Document, Page, Text, View } from '@react-pdf/renderer'
+import { Document, Text, View } from '@react-pdf/renderer'
+import PdfPage from '@/components/pdf/PdfPage'
 import React from 'react'
 import pdfStyles from '../../../../pdf/pdf-styles';
 import PdfLogo from '../../../../pdf/PdfLogo';
@@ -93,11 +94,9 @@ const SalesDispatchReport: React.FC<SalesDispatchReportProps> = ({
       producer='ProsERP'
       keywords={dispatchReport.stakeholder?.name}
     >
-      <Page 
+      <PdfPage organization={organization} 
         size={dispatchedItems.length > 8 ? "A3" : "A4"} 
-        orientation={dispatchedItems.length > 3 ? 'landscape' : undefined} 
-        style={pdfStyles.page}
-      >
+        orientation={dispatchedItems.length > 3 ? 'landscape' : undefined}>
         <View style={{ ...pdfStyles.tableRow, marginBottom: 30}}>
           <View style={{ flex: 1, maxWidth: (organization?.settings?.logo_path ? 130 : 250)}}>
             <PdfLogo organization={organization} />
@@ -227,7 +226,7 @@ const SalesDispatchReport: React.FC<SalesDispatchReportProps> = ({
         </View>
 
         <PageFooter/>
-      </Page> 
+      </PdfPage> 
     </Document>             
   );
 };

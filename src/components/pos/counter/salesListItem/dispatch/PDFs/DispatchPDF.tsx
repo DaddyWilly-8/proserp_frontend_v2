@@ -4,7 +4,8 @@ import PageFooter from '@/components/pdf/PageFooter';
 import pdfStyles from '@/components/pdf/pdf-styles';
 import PdfLogo from '@/components/pdf/PdfLogo';
 import { Organization, User } from '@/types/auth-types';
-import { Document, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import React from 'react';
 
 interface Product {
@@ -135,13 +136,13 @@ const DispatchPDF: React.FC<DispatchPDFProps> = ({ delivery, organization }) => 
       creator="ProsERP"
       producer="ProsERP"
     >
-      <Page size="A4" style={pdfStyles.page}>
+      <PdfPage organization={organization} size="A4">
         {renderHeader()}
         {renderDispatchInfo()}
         {renderItemsTable()}
         {renderAdditionalInfo()}
         <PageFooter />
-      </Page>
+      </PdfPage>
     </Document>
   );
 };

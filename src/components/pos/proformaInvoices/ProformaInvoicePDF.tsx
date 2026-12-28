@@ -3,7 +3,8 @@ import { Currency } from '@/components/masters/Currencies/CurrencyType';
 import { MeasurementUnit } from '@/components/masters/measurementUnits/MeasurementUnitType';
 import { Stakeholder } from '@/components/masters/stakeholders/StakeholderType';
 import { Organization } from '@/types/auth-types';
-import { Document, Image, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Image, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import DocumentStakeholders from '../../pdf/DocumentStakeholders';
 import PageFooter from '../../pdf/PageFooter';
 import pdfStyles from '../../pdf/pdf-styles';
@@ -67,7 +68,7 @@ function ProformaInvoicePDF({
       producer='ProsERP'
       keywords={proforma.stakeholder?.name || ''}
     >
-      <Page size='A4' style={pdfStyles.page}>
+      <PdfPage organization={organization} size='A4'>
         <View style={{ ...pdfStyles.tableRow, marginBottom: 20 }}>
           <View
             style={{ flex: 1, maxWidth: organization?.logo_path ? 130 : 250 }}
@@ -441,7 +442,7 @@ function ProformaInvoicePDF({
         )}
 
         <PageFooter />
-      </Page>
+      </PdfPage>
     </Document>
   );
 }

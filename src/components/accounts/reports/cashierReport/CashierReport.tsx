@@ -25,7 +25,8 @@ import {
   useMediaQuery,
 } from '@mui/material';
 import { DateTimePicker } from '@mui/x-date-pickers';
-import { Document, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import dayjs, { Dayjs } from 'dayjs';
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -106,7 +107,7 @@ const ReportDocument: React.FC<ReportDocumentProps> = ({
       producer='ProsERP'
       title={`${t.cashierReport.title} ${reportPeriod}`}
     >
-      <Page size='A4' style={pdfStyles.page}>
+      <PdfPage organization={authOrganization.organization} size='A4'>
         <View style={pdfStyles.table}>
           <View style={{ ...pdfStyles.tableRow, marginBottom: 20 }}>
             <View style={{ flex: 1, maxWidth: 120 }}>
@@ -490,7 +491,7 @@ const ReportDocument: React.FC<ReportDocumentProps> = ({
               )}
           </View>
         ))}
-      </Page>
+      </PdfPage>
     </Document>
   );
 };

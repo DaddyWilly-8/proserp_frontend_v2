@@ -8,6 +8,7 @@ import PdfLogo from '@/components/pdf/PdfLogo';
 import { Product } from '@/components/productAndServices/products/ProductType';
 import { Organization, User } from '@/types/auth-types';
 import { Document, Page, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import React from 'react';
 
 interface SaleItem {
@@ -268,7 +269,7 @@ const DeliveryNotePDF: React.FC<DeliveryNotePDFProps> = ({ delivery, organizatio
   );
 
   const PDFA4 = () => (
-    <Page size="A4" style={pdfStyles.page}>
+    <PdfPage organization={organization} size="A4">
       {/* Header */}
       <View style={{ ...pdfStyles.tableRow, marginBottom: 20 }}>
         <View style={{ flex: 1, maxWidth: (organization?.logo_path ? 130 : 250) }}>
@@ -313,7 +314,7 @@ const DeliveryNotePDF: React.FC<DeliveryNotePDFProps> = ({ delivery, organizatio
       {renderAdditionalInfo()}
       {renderSignatureSection()}
       <PageFooter />
-    </Page>
+    </PdfPage>
   );
 
   return (

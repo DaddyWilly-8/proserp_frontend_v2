@@ -1,4 +1,5 @@
-import { Text, View, Document, Page } from '@react-pdf/renderer'
+import { Text, View, Document } from '@react-pdf/renderer'
+import PdfPage from '@/components/pdf/PdfPage'
 import React from 'react'
 import pdfStyles from '../../pdf/pdf-styles';
 import PdfLogo from '../../pdf/PdfLogo';
@@ -35,7 +36,7 @@ function LowStockStoresPDF({ organization = null, stores, authUser }: LowStockSt
         producer='ProsERP'
         title={'Low Stock Alerts'}
       >
-        <Page size="A4" style={pdfStyles.page}>
+        <PdfPage organization={organization as Organization} size="A4">
           <View style={{ ...pdfStyles.table, marginBottom: 10  }}>
             <View style={{ ...pdfStyles.tableRow, marginBottom: 15}}>
                 <View style={{ flex: 1, maxWidth: 100}}>
@@ -91,7 +92,7 @@ function LowStockStoresPDF({ organization = null, stores, authUser }: LowStockSt
             </React.Fragment>
           ))
           }
-        </Page>
+        </PdfPage>
     </Document>
   )
 }

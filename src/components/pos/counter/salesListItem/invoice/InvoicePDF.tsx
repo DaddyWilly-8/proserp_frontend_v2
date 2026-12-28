@@ -1,4 +1,4 @@
-import { Document, Image, Page, Text, View } from '@react-pdf/renderer'
+import { Document, Image, Text, View } from '@react-pdf/renderer'
 import React from 'react'
 import QRCode from 'qrcode';
 import pdfStyles from '@/components/pdf/pdf-styles';
@@ -6,6 +6,7 @@ import PdfLogo from '@/components/pdf/PdfLogo';
 import { readableDate } from '@/app/helpers/input-sanitization-helpers';
 import DocumentStakeholders from '@/components/pdf/DocumentStakeholders';
 import PageFooter from '@/components/pdf/PageFooter';
+import PdfPage from '@/components/pdf/PdfPage';
 import { Organization } from '@/types/auth-types';
 import { Stakeholder } from '@/components/masters/stakeholders/StakeholderType';
 
@@ -79,7 +80,7 @@ function InvoicePDF({ invoice, organization }: InvoicePDFProps) {
             creator='ProsERP'
             producer='ProsERP'
         >
-            <Page size="A4" style={pdfStyles.page}>
+            <PdfPage organization={organization}>
                 {/* Header Section */}
                 <View style={{ ...pdfStyles.tableRow, marginBottom: 10 }}>
                     <View style={{ flex: 1, maxWidth: (organization?.logo_path ? 130 : 250)}}>
@@ -275,7 +276,7 @@ function InvoicePDF({ invoice, organization }: InvoicePDFProps) {
                 </View>
                 
                 <PageFooter/>
-            </Page> 
+            </PdfPage> 
         </Document>             
     );
 }

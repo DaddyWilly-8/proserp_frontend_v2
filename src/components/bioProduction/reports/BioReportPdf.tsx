@@ -1,7 +1,9 @@
 import React from 'react';
 import { readableDate } from '@/app/helpers/input-sanitization-helpers';
 import PdfLogo from '@/components/pdf/PdfLogo';
-import { Document, Page, StyleSheet, Text, View } from '@react-pdf/renderer';
+import { Document, StyleSheet, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
+import { getLetterhead } from '@/components/pdf/letterhead';
 import { formatValue } from './formatValue';
 import { ReportColumn, ReportTable } from './reportTypes';
 
@@ -80,7 +82,7 @@ const BioReportPdf = ({ table, title, filterLines, labelOf, notes, authOrganizat
 
   return (
     <Document title={`${title} ${subtitle}`} author={organization.name} subject={title} creator={`${user.name} | Powered by ProsERP`} producer='ProsERP'>
-      <Page size={count > 14 ? 'A3' : 'A4'} orientation='landscape' style={styles.page}>
+      <PdfPage organization={organization} size={count > 14 ? 'A3' : 'A4'} orientation='landscape' style={styles.page}>
         <View style={styles.headerRow}>
           <View style={{ width: 110 }}>
             <PdfLogo organization={organization} />
@@ -143,11 +145,11 @@ const BioReportPdf = ({ table, title, filterLines, labelOf, notes, authOrganizat
 
         {notes.map((note) => <Text key={note} style={styles.note}>{note}</Text>)}
 
-        <View style={styles.footer} fixed>
+        <View style={[styles.footer, { bottom: 10 + (getLetterhead(organization, count > 14 ? 'A3' : 'A4', 'landscape').footer?.height ?? 0) }]} fixed>
           <Text>{organization.name}  |  {title}</Text>
           <Text render={({ pageNumber, totalPages }) => `${dict.page} ${pageNumber} / ${totalPages}`} />
         </View>
-      </Page>
+      </PdfPage>
     </Document>
   );
 };

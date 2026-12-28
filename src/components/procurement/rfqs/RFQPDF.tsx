@@ -3,7 +3,8 @@ import DocumentStakeholders from '@/components/pdf/DocumentStakeholders';
 import PageFooter from '@/components/pdf/PageFooter';
 import pdfStyles from '@/components/pdf/pdf-styles';
 import PdfLogo from '@/components/pdf/PdfLogo';
-import { Document, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import React from 'react';
 import { Organization } from '@/types/auth-types';
 import { RFQ, RFQStakeholder } from './rfq-types';
@@ -30,7 +31,7 @@ function RFQPDF({ rfq, supplier, organization }: RFQPDFProps) {
       producer="ProsERP"
       keywords={supplier?.name}
     >
-      <Page size="A4" style={styles.page}>
+      <PdfPage organization={organization} size="A4">
         <View style={{ ...pdfStyles.tableRow, marginBottom: 20 }}>
           <View style={{ flex: 1, maxWidth: organization?.logo_path ? 130 : 250 }}>
             <PdfLogo organization={organization} />
@@ -145,7 +146,7 @@ function RFQPDF({ rfq, supplier, organization }: RFQPDFProps) {
         </View>
 
         <PageFooter />
-      </Page>
+      </PdfPage>
     </Document>
   );
 }

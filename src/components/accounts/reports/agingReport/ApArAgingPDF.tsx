@@ -1,5 +1,6 @@
 import { readableDate } from '@/app/helpers/input-sanitization-helpers';
-import { Document, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import pdfStyles from '../../../pdf/pdf-styles';
 import PdfLogo from '../../../pdf/PdfLogo';
 import { zeroIfNegligible } from '@/lib/utils/amounts';
@@ -46,7 +47,7 @@ const ApArAgingPDF = ({ reportData, authOrganization, user, dictionary }: any) =
 
   return (
     <Document creator={`${user?.name || ''} | Powered By ProsERP`} producer='ProsERP' title={reportTitle}>
-      <Page size='A4' orientation='landscape' style={pdfStyles.page}>
+      <PdfPage organization={organization} size='A4' orientation='landscape'>
         <View style={{ ...pdfStyles.tableRow, marginBottom: 20 }}>
           <View style={{ flex: 1, maxWidth: 120 }}>
             <PdfLogo organization={organization} />
@@ -188,7 +189,7 @@ const ApArAgingPDF = ({ reportData, authOrganization, user, dictionary }: any) =
             </Text>
           </View>
         </View>
-      </Page>
+      </PdfPage>
     </Document>
   );
 };

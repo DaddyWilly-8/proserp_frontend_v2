@@ -6,7 +6,8 @@ import PageFooter from '@/components/pdf/PageFooter';
 import PageNumber from '@/components/pdf/PageNumber';
 import PdfLogo from '@/components/pdf/PdfLogo';
 import { Organization, User } from '@/types/auth-types';
-import { Document, Page, StyleSheet, Text, View } from '@react-pdf/renderer';
+import { Document, StyleSheet, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import { useMemo } from 'react';
 
 export interface PurchaseManifestItem {
@@ -280,7 +281,7 @@ const PurchasesManifestPDF = ({
       author={(organization as any)?.name}
       subject={dict.title}
     >
-      <Page size='A4' orientation='landscape' style={styles.page}>
+      <PdfPage organization={organization} size='A4' orientation='landscape' style={styles.page}>
         {/* ---- Logo + Title header ---- */}
         <View style={styles.headerRow}>
           <View style={{ width: 100 }}>
@@ -704,7 +705,7 @@ const PurchasesManifestPDF = ({
         </View>
         <PageFooter />
         <PageNumber />
-      </Page>
+      </PdfPage>
     </Document>
   );
 };

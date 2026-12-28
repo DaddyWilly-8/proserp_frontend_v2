@@ -23,7 +23,8 @@ import { useForm } from 'react-hook-form';
 import dayjs, { Dayjs } from 'dayjs';
 import { LoadingButton } from '@mui/lab';
 import { DateTimePicker } from '@mui/x-date-pickers';
-import { Document, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import pdfStyles from '../../../pdf/pdf-styles';
 import PdfLogo from '../../../pdf/PdfLogo';
 import PDFContent from '../../../pdf/PDFContent';
@@ -119,7 +120,7 @@ const ReportDocument: React.FC<ReportDocumentProps> = ({ reportData, authOrganiz
       producer="ProsERP"
       title={`${t.title} ${reportPeriod}`}
     >
-      <Page size="A4" style={pdfStyles.page}>
+      <PdfPage organization={authOrganization.organization} size="A4">
         <View style={pdfStyles.table}>
           <View style={{ ...pdfStyles.tableRow, marginBottom: 20 }}>
             <View style={{ flex: 1, maxWidth: 120 }}>
@@ -312,7 +313,7 @@ const ReportDocument: React.FC<ReportDocumentProps> = ({ reportData, authOrganiz
             </View>
           </View>
         }
-      </Page>
+      </PdfPage>
     </Document>
   ) : null;
 };

@@ -1,5 +1,6 @@
 import pdfStyles from '@/components/pdf/pdf-styles';
 import { Document, Page, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import React from 'react'
 
 function ZReportPDF({reportData, authOrganization, user, thermalPrinter, dictionary}) {
@@ -370,7 +371,7 @@ function ZReportPDF({reportData, authOrganization, user, thermalPrinter, diction
         )
     
         const PDFA4 = () => (
-            <Page size="A4" style={pdfStyles.page}>
+            <PdfPage organization={organization} size="A4">
 
                 <View style={{ ...pdfStyles.tableRow, textAlign: 'center'}}>
                     <View style={{ flex: 1}}> 
@@ -840,7 +841,7 @@ function ZReportPDF({reportData, authOrganization, user, thermalPrinter, diction
                 <View style={{flex:1}}>
                 </View>
                 </View>
-            </Page>
+            </PdfPage>
         )
   
     return ( 

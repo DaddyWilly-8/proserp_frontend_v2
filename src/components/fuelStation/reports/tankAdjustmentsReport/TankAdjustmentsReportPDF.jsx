@@ -1,7 +1,9 @@
 import { readableDate } from '@/app/helpers/input-sanitization-helpers';
 import pdfStyles from '@/components/pdf/pdf-styles';
 import PdfLogo from '@/components/pdf/PdfLogo';
-import { Document, Font, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Font, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
+import { getLetterhead } from '@/components/pdf/letterhead';
 import {
   formatQuantity,
   formatSigned,
@@ -138,7 +140,7 @@ function TankAdjustmentsReportPDF({ reportData, organization, filters, stationNa
   const footer = (
     <Text
       fixed
-      style={{ position: 'absolute', bottom: 15, left: 30, right: 30, fontSize: 7, color: MUTED, textAlign: 'right' }}
+      style={{ position: 'absolute', bottom: 15 + (getLetterhead(organization, 'A4', 'landscape').footer?.height ?? 0), left: 30, right: 30, fontSize: 7, color: MUTED, textAlign: 'right' }}
       render={({ pageNumber, totalPages }) => `${organization.name}  |  ${pageNumber} / ${totalPages}`}
     />
   );
@@ -152,7 +154,7 @@ function TankAdjustmentsReportPDF({ reportData, organization, filters, stationNa
       creator='Powered By ProsERP'
       producer='ProsERP'
     >
-      <Page {...pageProps}>
+      <PdfPage organization={organization} {...pageProps}>
         {header}
 
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 16 }}>
@@ -188,9 +190,9 @@ function TankAdjustmentsReportPDF({ reportData, organization, filters, stationNa
           </Text>
         </View>
         {footer}
-      </Page>
+      </PdfPage>
 
-      <Page {...pageProps}>
+      <PdfPage organization={organization} {...pageProps}>
         {/* Repeats on every detail page */}
         {tableHead(detailColumns, { fixed: true })}
         {groupByStation(reportData).map((group) => (
@@ -202,7 +204,7 @@ function TankAdjustmentsReportPDF({ reportData, organization, filters, stationNa
           </View>
         ))}
         {footer}
-      </Page>
+      </PdfPage>
     </Document>
   );
 }

@@ -1,5 +1,6 @@
 import React from 'react'
-import { Text, View,Document,Page} from '@react-pdf/renderer'
+import { Text, View,Document} from '@react-pdf/renderer'
+import PdfPage from '@/components/pdf/PdfPage'
 import pdfStyles from '../../pdf/pdf-styles';
 import PdfLogo from '../../pdf/PdfLogo';
 import PageFooter from '../../pdf/PageFooter';
@@ -45,7 +46,7 @@ function GrnPDF({grn,organization = null,baseCurrency,checkOrganizationPermissio
             producer='ProsERP'
             keywords={grn.order.stakeholder.name}
         >
-            <Page size="A4" style={styles.page}>
+            <PdfPage organization={organization} size="A4">
                 <View style={{ ...pdfStyles.tableRow, marginBottom: 20 }}>
                     <View style={{ flex: 1, maxWidth: (organization?.logo_path ? 130 : 250)}}>
                         <PdfLogo organization={organization}/>
@@ -231,7 +232,7 @@ function GrnPDF({grn,organization = null,baseCurrency,checkOrganizationPermissio
                     </View>
                 </View>
                 <PageFooter/>
-            </Page>
+            </PdfPage>
         </Document>
     )
 }

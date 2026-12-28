@@ -3,7 +3,8 @@ import PageFooter from '@/components/pdf/PageFooter';
 import pdfStyles from '@/components/pdf/pdf-styles';
 import PdfLogo from '@/components/pdf/PdfLogo';
 import { Organization } from '@/types/auth-types';
-import { Document, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import React from 'react';
 
 interface AdjustmentItem {
@@ -87,7 +88,7 @@ const AdjustmentPDF: React.FC<AdjustmentPDFProps> = ({ adjustment, authObject })
       creator={`${user?.name || ''} | Powered By ProsERP`}
       producer="ProsERP"
     >
-      <Page size="A4" style={pdfStyles.page}>
+      <PdfPage organization={organization} size="A4">
         <View style={{ ...pdfStyles.tableRow, marginBottom: 20 }}>
           <View style={{ flex: 1, maxWidth: organization?.logo_path ? 130 : 250 }}>
             <PdfLogo organization={organization} />
@@ -395,7 +396,7 @@ const AdjustmentPDF: React.FC<AdjustmentPDFProps> = ({ adjustment, authObject })
         </View>
 
         <PageFooter />
-      </Page>
+      </PdfPage>
     </Document>
   );
 };

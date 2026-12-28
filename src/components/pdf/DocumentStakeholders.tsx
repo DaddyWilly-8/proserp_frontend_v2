@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import pdfStyles from './pdf-styles';
+import { LetterheadContext } from './PdfPage';
 import { Text, View } from '@react-pdf/renderer';
 import { Organization } from '@/types/auth-types';
 import { Stakeholder } from '../masters/stakeholders/StakeholderType';
@@ -29,25 +30,32 @@ const DocumentStakeholders: React.FC<DocumentStakeholdersProps> = ({
 }) => {
   const mainColor = organization.settings?.main_color || "#2113AD";
   const contrastText = organization.settings?.contrast_text || "#FFFFFF";
+  const { hideContacts, hideTaxNumbers } = useContext(LetterheadContext);
+  // With both on the letterhead, the organization's column is left empty
+  const showOrganization = !(hideContacts && hideTaxNumbers);
 
   return (
     <View style={{ ...pdfStyles.tableRow, marginBottom: 10 }}>
       <View style={{ flex: 2, padding: 2 }}>
-        <Text 
-          style={{
-            ...pdfStyles.tableHeader, 
-            backgroundColor: mainColor, 
-            color: contrastText 
-          }}
-        >
-          {fromLabel}
-        </Text>
-        <Text style={pdfStyles.minInfo}>{organization.name}</Text>
-        {organization?.tin && <Text style={pdfStyles.minInfo}>{`TIN: ${organization.tin}`}</Text>}
-        {organization?.settings?.vrn && <Text style={pdfStyles.minInfo}>{`VRN: ${organization.settings.vrn}`}</Text>}
-        {organization?.phone && <Text style={pdfStyles.minInfo}>{`Phone: ${organization.phone}`}</Text>}
-        {organization?.email && <Text style={pdfStyles.minInfo}>{`${organization.email}`}</Text>}
-        {organization?.address && <Text style={pdfStyles.minInfo}>{`${organization.address}`}</Text>}
+        {showOrganization && (
+          <>
+            <Text 
+              style={{
+                ...pdfStyles.tableHeader, 
+                backgroundColor: mainColor, 
+                color: contrastText 
+              }}
+            >
+              {fromLabel}
+            </Text>
+            {!hideContacts && <Text style={pdfStyles.minInfo}>{organization.name}</Text>}
+            {!hideTaxNumbers && organization?.tin && <Text style={pdfStyles.minInfo}>{`TIN: ${organization.tin}`}</Text>}
+            {!hideTaxNumbers && organization?.settings?.vrn && <Text style={pdfStyles.minInfo}>{`VRN: ${organization.settings.vrn}`}</Text>}
+            {!hideContacts && organization?.phone && <Text style={pdfStyles.minInfo}>{`Phone: ${organization.phone}`}</Text>}
+            {!hideContacts && organization?.email && <Text style={pdfStyles.minInfo}>{`${organization.email}`}</Text>}
+            {!hideContacts && organization?.address && <Text style={pdfStyles.minInfo}>{`${organization.address}`}</Text>}
+          </>
+        )}
       </View>
       
       <View style={{ flex: 1 }}></View>

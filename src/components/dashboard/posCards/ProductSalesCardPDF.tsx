@@ -1,5 +1,6 @@
 import React from 'react';
-import { Text, View, Document, Page } from '@react-pdf/renderer';
+import { Text, View, Document } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import pdfStyles from '../../pdf/pdf-styles';
 import PdfLogo from '../../pdf/PdfLogo';
 import { readableDate } from '@/app/helpers/input-sanitization-helpers';
@@ -57,7 +58,7 @@ const ProductSalesCardPDF: React.FC<ProductSalesCardPDFProps> = ({
       producer="ProsERP"
       title={`Top Products ${reportPeriod}`}
     >
-      <Page size="A4" style={pdfStyles.page}>
+      <PdfPage organization={organization as Organization} size="A4">
         {/* Header Section */}
         <View style={{ ...pdfStyles.table }}>
           <View style={{ ...pdfStyles.tableRow, marginBottom: 25 }}>
@@ -144,7 +145,7 @@ const ProductSalesCardPDF: React.FC<ProductSalesCardPDFProps> = ({
             </View>
           ))}
         </View>
-      </Page>
+      </PdfPage>
     </Document>
   );
 };

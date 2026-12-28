@@ -2,7 +2,9 @@ import { Fragment, JSX } from 'react';
 import { readableDate } from '@/app/helpers/input-sanitization-helpers';
 import pdfStyles from '@/components/pdf/pdf-styles';
 import PdfLogo from '@/components/pdf/PdfLogo';
-import { Document, Page, StyleSheet, Text, View } from '@react-pdf/renderer';
+import { Document, StyleSheet, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
+import { getLetterhead } from '@/components/pdf/letterhead';
 import { OutputReportResponse } from './productionReportsServices';
 import { Organization } from '@/types/auth-types';
 import { useTheme } from '@mui/material';
@@ -521,7 +523,7 @@ function ProductionOutputReportPdf({
       author={userName}
       creator='ERP System'
     >
-      <Page size='A4' orientation='landscape' style={styles.page}>
+      <PdfPage organization={organization as Organization} size='A4' orientation='landscape' style={styles.page}>
         <View style={styles.headerRow}>
           <View style={{ flex: 1, maxWidth: 120 }}>
             <PdfLogo organization={organization as Organization} />
@@ -623,7 +625,7 @@ function ProductionOutputReportPdf({
           </Fragment>
         ))}
 
-        <View style={styles.footer} fixed>
+        <View style={[styles.footer, { bottom: 16 + (getLetterhead(organization, 'A4', 'landscape').footer?.height ?? 0) }]} fixed>
           <Text style={styles.footerText}>{dict.productionOutputReport}</Text>
           <Text
             style={styles.footerText}
@@ -633,7 +635,7 @@ function ProductionOutputReportPdf({
           />
           <Text style={styles.footerText}>{dict.period}: {periodLabel}</Text>
         </View>
-      </Page>
+      </PdfPage>
     </Document>
   );
 }

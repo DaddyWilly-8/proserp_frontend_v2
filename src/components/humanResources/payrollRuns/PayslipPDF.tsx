@@ -1,5 +1,6 @@
 import { Organization } from '@/types/auth-types';
 import { Document, Page, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import React from 'react';
 import PageFooter from '../../pdf/PageFooter';
 import pdfStyles from '../../pdf/pdf-styles';
@@ -300,7 +301,7 @@ const PayslipPDF: React.FC<PayslipPDFProps> = ({
 
   // A4 Standard Version
   const PDFA4 = () => (
-    <Page size='A4' style={pdfStyles.page}>
+    <PdfPage organization={organization} size='A4'>
       {/* Header */}
       <View style={{ ...pdfStyles.tableRow, marginBottom: 20 }}>
         <View
@@ -694,7 +695,7 @@ const PayslipPDF: React.FC<PayslipPDFProps> = ({
       )}
 
       <PageFooter />
-    </Page>
+    </PdfPage>
   );
 
   return (

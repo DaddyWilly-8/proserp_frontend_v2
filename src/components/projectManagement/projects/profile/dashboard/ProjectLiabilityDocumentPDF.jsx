@@ -1,7 +1,8 @@
 import { readableDate } from '@/app/helpers/input-sanitization-helpers';
 import pdfStyles from '@/components/pdf/pdf-styles';
 import PdfLogo from '@/components/pdf/PdfLogo';
-import { Document, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 
 const ProjectLiabilityDocumentPDF = ({
   transactionsData,
@@ -76,7 +77,7 @@ const ProjectLiabilityDocumentPDF = ({
       producer='ProsERP'
       title={dictionary.projectManagement.dashboard.statementTitle.replace('{name}', ledger?.name || ledgerName).replace('{from}', readableDate(transactionsData.filters.from)).replace('{to}', readableDate(transactionsData.filters.to))}
     >
-      <Page size='A4' style={pdfStyles.page}>
+      <PdfPage organization={authOrganization.organization} size='A4'>
         <View style={pdfStyles.table}>
           <View style={{ ...pdfStyles.tableRow, marginBottom: 20 }}>
             <View style={{ flex: 1, maxWidth: 120 }}>
@@ -344,7 +345,7 @@ const ProjectLiabilityDocumentPDF = ({
             ></Text>
           </View>
         </View>
-      </Page>
+      </PdfPage>
     </Document>
   ) : null;
 };

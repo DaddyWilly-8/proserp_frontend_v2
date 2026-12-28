@@ -1,7 +1,8 @@
 import PageFooter from '@/components/pdf/PageFooter';
 import pdfStyles from '@/components/pdf/pdf-styles';
 import PdfLogo from '@/components/pdf/PdfLogo';
-import { Document, Page, Text, View } from '@react-pdf/renderer'
+import { Document, Text, View } from '@react-pdf/renderer'
+import PdfPage from '@/components/pdf/PdfPage'
 import React from 'react'
 
 function BillOfMaterialPDF({billOfMaterial, organization}) {
@@ -16,7 +17,7 @@ function BillOfMaterialPDF({billOfMaterial, organization}) {
       creator='ProsERP'
       producer='ProsERP'
     >
-      <Page size="A4" style={pdfStyles.page}>
+      <PdfPage organization={organization} size="A4">
         <View style={{ ...pdfStyles.tableRow, marginBottom: 20 }}>
           <View style={{ flex: 1, maxWidth: (organization?.logo_path ? 130 : 250)}}>
             <PdfLogo organization={organization}/>
@@ -103,7 +104,7 @@ function BillOfMaterialPDF({billOfMaterial, organization}) {
           </View>
         </View>
         <PageFooter/>
-      </Page>
+      </PdfPage>
     </Document>
   )
 }

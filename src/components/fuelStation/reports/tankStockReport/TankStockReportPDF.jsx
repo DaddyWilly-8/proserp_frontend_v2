@@ -1,7 +1,8 @@
 import { readableDate } from '@/app/helpers/input-sanitization-helpers';
 import pdfStyles from '@/components/pdf/pdf-styles';
 import PdfLogo from '@/components/pdf/PdfLogo';
-import { Document, Font, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Font, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 
 const fmt = (value) =>
   (value ?? 0).toLocaleString('en-US', {
@@ -176,7 +177,7 @@ function TankStockReportPDF({ reportData, organization, filters, activeStation, 
       creator='Powered By ProsERP'
       producer='ProsERP'
     >
-      <Page size='A4' style={pdfStyles.page}>
+      <PdfPage organization={organization} size='A4'>
         <View style={{ ...pdfStyles.tableRow, marginBottom: 20 }}>
           <View
             style={{ flex: 1, maxWidth: organization?.logo_path ? 130 : 250 }}
@@ -218,7 +219,7 @@ function TankStockReportPDF({ reportData, organization, filters, activeStation, 
           {renderHeader(t.period)}
           {renderProducts(t.summaryCaps, summarizeTankStock(reportData))}
         </View>
-      </Page>
+      </PdfPage>
     </Document>
   );
 }

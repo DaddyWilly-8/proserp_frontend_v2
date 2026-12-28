@@ -13,6 +13,7 @@ import {
   InputLabel,
   ListItem,
   ListItemAvatar,
+  MenuItem,
   TextField,
   Tooltip,
   Typography,
@@ -89,6 +90,13 @@ interface FormValues {
   website?: string | null;
   logo?: FileList | null;
   organization_symbol?: FileList | null;
+  pdf_template?: 'standard' | 'letterhead';
+  header_image?: FileList | null;
+  footer_image?: FileList | null;
+  remove_header_image?: boolean;
+  remove_footer_image?: boolean;
+  hide_letterhead_contacts?: boolean;
+  hide_letterhead_tax_numbers?: boolean;
 }
 
 const OrganizationForm: React.FC<OrganizationFormProps> = ({ organization = null }) => {
@@ -111,6 +119,16 @@ const OrganizationForm: React.FC<OrganizationFormProps> = ({ organization = null
 
     const canCreateOrganization = checkPermission([PROS_CONTROL_PERMISSIONS.ORGANIZATIONS_MANAGE]);
     const canEditOrganization = canCreateOrganization || (organization && checkOrganizationPermission([PERMISSIONS.ORGANIZATION_UPDATE]));
+
+    // Optional PNG/JPG up to 2MB, matching what the API accepts
+    const letterheadImageSchema = () =>
+        yup
+            .mixed()
+            .nullable()
+            .test('type', dictForm.errors.fileUpload.type, (files: any) =>
+                !files?.length || ['image/png', 'image/jpeg'].includes(files[0].type))
+            .test('size', dictForm.errors.fileUpload.size, (files: any) =>
+                !files?.length || files[0].size <= 2 * 1024 * 1024);
 
     const validationSchema = yup.object({
         id: yup.string().optional(),
@@ -165,6 +183,13 @@ const OrganizationForm: React.FC<OrganizationFormProps> = ({ organization = null
             otherwise: (schema) => schema.positive().optional(),
         }),
         symbol_path: yup.string().nullable(),
+        pdf_template: yup.string().oneOf(['standard', 'letterhead']),
+        header_image: letterheadImageSchema(),
+        footer_image: letterheadImageSchema(),
+        remove_header_image: yup.boolean(),
+        remove_footer_image: yup.boolean(),
+        hide_letterhead_contacts: yup.boolean(),
+        hide_letterhead_tax_numbers: yup.boolean(),
         main_color: yup
             .string()
             .matches(
@@ -263,6 +288,11 @@ const OrganizationForm: React.FC<OrganizationFormProps> = ({ organization = null
             ? organization.settings.contrast_text
             : theme.palette.primary.contrastText,
         tagline: organization?.settings?.tagline ? organization.settings.tagline : null,
+        pdf_template: organization?.settings?.pdf_template ?? 'standard',
+        remove_header_image: false,
+        remove_footer_image: false,
+        hide_letterhead_contacts: !!organization?.settings?.hide_letterhead_contacts,
+        hide_letterhead_tax_numbers: !!organization?.settings?.hide_letterhead_tax_numbers,
         country_code: organization?.country_code,
         currency_code: selectedCurrency?.code,
         },
@@ -922,6 +952,96 @@ const OrganizationForm: React.FC<OrganizationFormProps> = ({ organization = null
                     />
                 </Div>
                 </Grid>
+            {organization && (
+              <>
+                <Grid size={{ xs: 12, md: 4 }}>
+                  <TextField
+                    select
+                    fullWidth
+                    size="small"
+                    label={dictForm.labels.pdfTemplate}
+                    value={watch('pdf_template')}
+                    helperText={dictForm.helpText.pdfTemplate}
+                    onChange={(e) => {
+                      setValue('pdf_template', e.target.value as FormValues['pdf_template'], {
+                        shouldDirty: true,
+                      });
+                    }}
+                  >
+                    <MenuItem value="standard">{dictForm.labels.standardTemplate}</MenuItem>
+                    <MenuItem value="letterhead">{dictForm.labels.letterheadTemplate}</MenuItem>
+                  </TextField>
+                </Grid>
+                {watch('pdf_template') === 'letterhead' &&
+                  (['header', 'footer'] as const).map((position) => {
+                    const currentImage = organization.settings?.[`${position}_image_path`];
+                    const error = errors?.[`${position}_image`];
+                    const label = dictForm.labels[`${position}Image`];
+
+                    return (
+                      <Grid key={position} size={{ xs: 12, md: 4 }}>
+                        <InputLabel sx={{ mb: 1 }} htmlFor={`${position}_image`}>
+                          {label}
+                        </InputLabel>
+                        <Input
+                          fullWidth
+                          type="file"
+                          id={`${position}_image`}
+                          inputProps={{ accept: 'image/png,image/jpeg' }}
+                          error={!!error}
+                          {...register(`${position}_image`)}
+                        />
+                        <FormHelperText error={!!error}>
+                          {error?.message || dictForm.helpText.letterheadImage}
+                        </FormHelperText>
+                        {currentImage && (
+                          <>
+                            <Box
+                              component="img"
+                              src={currentImage}
+                              alt={label}
+                              sx={{ display: 'block', maxWidth: '100%', maxHeight: 105, mt: 1 }}
+                            />
+                            <Box display="flex" alignItems="center">
+                              <Checkbox
+                                size="small"
+                                checked={!!watch(`remove_${position}_image`)}
+                                onChange={(e) => {
+                                  setValue(`remove_${position}_image`, e.target.checked, {
+                                    shouldDirty: true,
+                                  });
+                                }}
+                              />
+                              <Typography variant="body2">
+                                {dictForm.buttons.remove}
+                              </Typography>
+                            </Box>
+                          </>
+                        )}
+                      </Grid>
+                    );
+                  })}
+                {watch('pdf_template') === 'letterhead' && (
+                  <Grid size={{ xs: 12 }}>
+                    {([
+                      ['hide_letterhead_contacts', dictForm.labels.hideContacts],
+                      ['hide_letterhead_tax_numbers', dictForm.labels.hideTaxNumbers],
+                    ] as const).map(([field, label]) => (
+                      <Box key={field} display="flex" alignItems="center">
+                        <Checkbox
+                          size="small"
+                          checked={!!watch(field)}
+                          onChange={(e) => {
+                            setValue(field, e.target.checked, { shouldDirty: true });
+                          }}
+                        />
+                        <Typography variant="body2">{label}</Typography>
+                      </Box>
+                    ))}
+                  </Grid>
+                )}
+              </>
+            )}
             <Grid size={{ xs: 12 }}>
               <Box display={'flex'} justifyContent={'flex-end'}>
                 <LoadingButton

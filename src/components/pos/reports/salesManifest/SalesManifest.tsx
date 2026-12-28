@@ -37,7 +37,8 @@ import {
   useMediaQuery,
 } from '@mui/material';
 import { DateTimePicker } from '@mui/x-date-pickers';
-import { Document, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import { useSnackbar } from 'notistack';
@@ -227,7 +228,7 @@ const SalesManifestPDF: React.FC<SalesManifestPDFProps> = ({
       producer='ProsERP'
       title={title}
     >
-      <Page size='A4' orientation={'landscape'} style={pdfStyles.page}>
+      <PdfPage organization={organization} size='A4' orientation={'landscape'}>
         {/* Header Section */}
         <View style={{ ...pdfStyles.table, marginBottom: 40 }}>
           <View style={{ ...pdfStyles.tableRow, marginBottom: 15 }}>
@@ -961,7 +962,7 @@ const SalesManifestPDF: React.FC<SalesManifestPDFProps> = ({
             </React.Fragment>
           );
         })}
-      </Page>
+      </PdfPage>
     </Document>
   );
 };

@@ -1,5 +1,6 @@
 import React from 'react';
-import { Document, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import pdfStyles from '@/components/pdf/pdf-styles';
 import PdfLogo from '@/components/pdf/PdfLogo';
 import PageNumber from '@/components/pdf/PageNumber';
@@ -29,7 +30,7 @@ const RoundPdfDocument = ({
 
   return (
     <Document creator={`${user?.name} | Powered By ProsERP`} producer='ProsERP' title={record.recordNo}>
-      <Page size='A4' style={pdfStyles.page}>
+      <PdfPage organization={authOrganization?.organization} size='A4'>
         <View style={{ ...pdfStyles.tableRow, marginBottom: 16 }}>
           <View style={{ flex: 1, maxWidth: 120 }}>
             <PdfLogo organization={authOrganization?.organization} />
@@ -69,7 +70,7 @@ const RoundPdfDocument = ({
 
         <Text style={{ ...pdfStyles.midInfo, marginTop: 10, textAlign: 'right', fontWeight: 'bold' }}>{total}</Text>
         <PageNumber />
-      </Page>
+      </PdfPage>
     </Document>
   );
 };

@@ -1,7 +1,8 @@
 import PdfLogo from '@/components/pdf/PdfLogo';
 import pdfStyles from '@/components/pdf/pdf-styles';
 import { Organization } from '@/types/auth-types';
-import { Document, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import React from 'react';
 
 // ==================== Types ====================
@@ -743,7 +744,7 @@ const BudgetsPDF: React.FC<BudgetsPDFProps> = ({
 
   return (
     <Document subject='Budget Details PDF' producer='ProsERP'>
-      <Page size='A4' style={pdfStyles.page}>
+      <PdfPage organization={organization} size='A4'>
         {/* Header Section */}
         <View style={pdfStyles.table}>
           <View style={{ ...pdfStyles.tableRow, marginBottom: 20 }}>
@@ -895,7 +896,7 @@ const BudgetsPDF: React.FC<BudgetsPDFProps> = ({
             )}
           </>
         )}
-      </Page>
+      </PdfPage>
     </Document>
   );
 };

@@ -1,11 +1,13 @@
 import { readableDate } from '@/app/helpers/input-sanitization-helpers';
 import { Organization, User } from '@/types/auth-types';
-import { Document, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Text, View } from '@react-pdf/renderer';
 import React from 'react';
 import PageFooter from '../pdf/PageFooter';
 import PageNumber from '../pdf/PageNumber';
 import pdfStyles from '../pdf/pdf-styles';
 import PdfLogo from '../pdf/PdfLogo';
+import PdfPage from '../pdf/PdfPage';
+import { getLetterhead } from '../pdf/letterhead';
 import {
   Approval,
   PaymentItem,
@@ -74,7 +76,7 @@ function RequisitionPDF({
       creator='ProsERP'
       producer='ProsERP'
     >
-      <Page size='A4' style={pdfStyles.page}>
+      <PdfPage organization={organization}>
         {requisition.status === 'rejected' && (
           <View style={pdfStyles.watermark} fixed>
             <Text style={pdfStyles.watermarkText}>REJECTED</Text>
@@ -530,7 +532,8 @@ function RequisitionPDF({
             ...pdfStyles.tableRow,
             marginBottom: 10,
             position: 'absolute',
-            bottom: 20,
+            // Kept above the letterhead footer image when there is one
+            bottom: 20 + (getLetterhead(organization).footer?.height ?? 0),
             width: '100%',
             borderBottomColor: 'black',
             borderBottomWidth: 1,
@@ -556,7 +559,7 @@ function RequisitionPDF({
         </View>
         <PageFooter />
         <PageNumber />
-      </Page>
+      </PdfPage>
     </Document>
   );
 }

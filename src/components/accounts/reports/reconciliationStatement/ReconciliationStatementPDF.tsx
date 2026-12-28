@@ -1,4 +1,5 @@
-import { Document, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import { readableDate } from '@/app/helpers/input-sanitization-helpers';
 import pdfStyles from '../../../pdf/pdf-styles';
 import PdfLogo from '../../../pdf/PdfLogo';
@@ -52,7 +53,7 @@ const ReconciliationStatementPDF = ({ reportData, authOrganization, user }: any)
 
   return (
     <Document creator={`${user?.name || ''} | Powered By ProsERP`} producer='ProsERP' title='Reconciliation Statement'>
-      <Page size='A4' orientation='landscape' style={pdfStyles.page}>
+      <PdfPage organization={organization} size='A4' orientation='landscape'>
         <View style={{ ...pdfStyles.tableRow, marginBottom: 14 }}>
           <View style={{ flex: 1, maxWidth: 120 }}>
             <PdfLogo organization={organization} />
@@ -180,7 +181,7 @@ const ReconciliationStatementPDF = ({ reportData, authOrganization, user }: any)
             </View>
           ))}
         </View>
-      </Page>
+      </PdfPage>
     </Document>
   );
 };

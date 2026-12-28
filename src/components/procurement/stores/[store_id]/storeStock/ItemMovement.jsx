@@ -33,7 +33,8 @@ import {
   useMediaQuery,
 } from '@mui/material';
 import { DateTimePicker } from '@mui/x-date-pickers';
-import { Document, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Text, View } from '@react-pdf/renderer';
+import PdfPage from '@/components/pdf/PdfPage';
 import dayjs from 'dayjs';
 import { useSnackbar } from 'notistack';
 import React, { useState } from 'react';
@@ -162,7 +163,7 @@ const ReportDocument = ({
       title={`${product.name} movement ${reportPeriod}`}
       producer='ProsERP'
     >
-      <Page size='A4' style={pdfStyles.page} orientation='landscape'>
+      <PdfPage organization={authOrganization.organization} size='A4' orientation='landscape'>
         <View style={pdfStyles.table}>
           <View style={{ ...pdfStyles.tableRow, marginBottom: 20 }}>
             <View style={{ flex: 1, maxWidth: 120 }}>
@@ -864,7 +865,7 @@ const ReportDocument = ({
             )}
           </View>
         </View>
-      </Page>
+      </PdfPage>
     </Document>
   ) : (
     ''
