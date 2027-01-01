@@ -154,17 +154,14 @@ function Dashboard() {
           value={{ chartFilters, setChartFilters, showFigures, setShowFigures }}
         >
           <AnnouncementBanner
-            id='merry-christmas-2026'
-            startDate='2026-12-24'
-            endDate='2026-12-26'
-            icon='🎄'
-            title='Merry Christmas!'
+            id='happy-new-year-2027'
+            startDate='2027-01-01'
+            endDate='2027-01-10'
+            icon='🎉'
+            title='Happy New Year!'
             message={
               <>
-                Thank you for trusting ProsERP to be part of your business
-                journey this year. Wishing you and your team a joyous
-                Christmas filled with peace, prosperity, and continued
-                success.
+                Wishing you a successful, prosperous and fulfilling year ahead. Thank you for continuing to trust ProsERP; we look forward to serving you better, growing together and welcoming many more businesses through your recommendations. Here's to greater success! 🥂
               </>
             }
           />
